@@ -1,0 +1,27 @@
+# Maven
+**/target/
+**/*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+**/.settings/
+**/.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+*.env
+
+# DataBase
+db-tssql/
+
+# Docker
+**/.dockerignore

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.cengic.seguridad.core.repository.ModuloRepository">
+<!-- YA ESTA ==== -->
+	<insert id="insertar" statementType="CALLABLE" parameterType="Modulo">
+		{CALL InsertarModulo(
+			#{nombre},
+			#{descripcion},
+			#{icono},
+			#{color},
+			#{usuarioCreacion.id},
+			#{id, mode=INOUT, jdbcType=INTEGER}
+		)}
+	</insert>
+<!-- 	YA ESTA === -->
+	<update id="actualizar" statementType="CALLABLE" parameterType="Modulo">
+		{CALL ActualizarModulo(
+			#{nombre},
+			#{descripcion},
+			#{icono},
+			#{color},
+			#{usuarioModificacion.id},
+			#{id}
+		)}
+	</update>
+<!-- 	YA ESTA ==== -->
+	<delete id="eliminar" statementType="CALLABLE" parameterType="Modulo">
+		{CALL EliminarModulo(
+			#{usuarioEliminacion.id},
+			#{id}
+		)}
+	</delete>
+<!-- YA ESTA ==== -->
+	<select id="getModuloById" statementType="CALLABLE" resultMap="moduloResultMap">
+		{CALL GetModuloById(
+			#{id}
+		)}
+	</select>
+<!-- YA ESTA ====== -->
+	<select id="getModulos" statementType="CALLABLE" resultMap="moduloResultMap">
+		{CALL GetModulosBuscar(
+			<!-- filtros -->
+			#{modulo.nombre},
+			#{modulo.descripcion},
+			<!-- paginacion -->
+			#{paginacion.colOrderBy},
+			#{paginacion.colOrderByDir},
+			#{paginacion.pagDesde},
+			#{paginacion.cantidadPag},
+			<!-- rows -->
+			#{modulo.rows, jdbcType=INTEGER, mode=INOUT}
+		)}
+	</select>
+<!-- 	YA ESTA==== -->
+	<select id="getModulosByUsuario" statementType="CALLABLE" resultMap="moduloResultMap">
+		{CALL GetModulosByUsuario(
+			#{usuario}
+		)}
+	</select>
+	
+	<resultMap type="Modulo" id="moduloResultMap">
+		<id column="ModuloId" property="id" />
+		<result column="Nombre" property="nombre" />
+		<result column="Descripcion" property="descripcion" />
+		<result column="Icono" property="icono" />
+		<result column="Color" property="color" />
+	</resultMap>
+<!-- YA ESTA  ================ -->
+	<insert id="insertarUsuarioModulo" statementType="CALLABLE" parameterType="UsuarioModulo">
+		{CALL InsertarUsuarioModulo(
+			#{modulo.id},
+			#{usuario.id},
+			#{usuarioCreacion.id}
+		)}
+	</insert>
+<!-- YA ESTA ====== -->
+	<update id="actualizarUsuarioModulo" statementType="CALLABLE" parameterType="UsuarioModulo">
+		{CALL ActualizarUsuarioModulo(
+			#{modulo.id},
+			#{usuario.id},
+			#{rol.id},
+			#{usuarioModificacion.id}
+		)}
+	</update>
+<!-- YA ESTA ============-->
+	<delete id="eliminarUsuarioModulo" statementType="CALLABLE" parameterType="UsuarioModulo">
+		{CALL EliminarUsuarioModulo(
+			#{usuario.id},
+			#{modulo.id}
+		)}
+	</delete>
+<!--    YA ESTA ========== -->
+	<select id="getModulosByUsuarioId" statementType="CALLABLE" resultMap="usuarioModuloResultMap">
+		{CALL GetModulosByUsuarioId(
+			#{usuarioId}
+		)}
+	</select>
+	
+	<resultMap type="UsuarioModulo" id="usuarioModuloResultMap">
+		<result column="ModuloId" property="modulo.id" />
+		<result column="Nombre" property="modulo.nombre" />
+		<result column="Descripcion" property="modulo.descripcion" />
+		<result column="RolId" property="rol.id" />
+		<result column="RolNombre" property="rol.nombre" />
+	</resultMap>
+
+</mapper>

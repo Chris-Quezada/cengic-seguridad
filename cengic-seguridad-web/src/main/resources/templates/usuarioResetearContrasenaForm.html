@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div id="usuarioResetearContrasenaModal" th:fragment="usuarioResetearContrasenaModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title">
+					Resetear Contrase&ntilde;a
+				</h4>
+			</div>
+			<div class="modal-body" style="padding:13px">
+				<form id="usuarioResetearContrasenaForm" 
+					th:object="${usuarioResetearContrasenaForm}" 
+					th:action="@{/usuarios/resetear-contrasena}" 
+					method="post"
+					role="form"
+					class="form-horizontal">
+					<input type="hidden" name="id" id="usuarioId"/>
+					<fieldset>
+						<div class="form-group">
+							<label class="col-md-2 control-label">Nueva Contrase&ntilde;a</label>
+							<div class="col-md-5 inputContainer">
+								<input id="contrasena"
+										type="password"
+										name="contrasena"
+										maxlength="50"
+										autocomplete="off"
+										class="form-control"/>
+							</div>
+						</div>
+					</fieldset>
+					<div class="form-actions">
+						<div class="row">
+							<div class="col-md-12">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-check"></i> Resetear Contrase&ntilde;a
+								</button>
+								<span></span>
+								<button type="button" class="btn btn-default" data-dismiss="modal">
+									Cancelar
+								</button>
+							</div>
+						</div>
+					</div>
+					
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

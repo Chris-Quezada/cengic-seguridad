@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<header id="header" th:fragment="header">
+	<div id="logo-group">
+
+		<!-- PLACE YOUR LOGO HERE -->
+		<div id="logo" style="margin-top:-9px;width:150px;">
+				<h2 class="semi-bold">
+					<a th:href="@{/}" class="txt-color-white"> 
+						<i th:class="${moduloLogoIcono}" th:style="'color:'+${moduloLogoColor}"></i> <th:block th:text="${moduloNombre}" th:remove="tag"></th:block>
+					</a>
+				</h2>
+		</div>
+		<!-- END LOGO PLACEHOLDER -->
+
+	</div>
+	<!-- end projects dropdown -->
+
+	<!-- pulled right: nav area -->
+	<div class="pull-right">
+		
+		<!-- collapse menu button -->
+		<div id="hide-menu" class="btn-header pull-right">
+			<span> <a href="javascript:void(0);" data-action="toggleMenu" title="Collapse Menu"><i class="fas fa-bars"></i></a> </span>
+		</div>
+		<!-- end collapse menu -->
+		
+		<!-- logout button -->
+		<div id="logout" class="btn-header transparent pull-right">
+			<span> 
+				<a id="userLogout" title="Cerrar sesi&oacute;n">
+					<i class="fas fa-sign-out-alt"></i>
+				</a> 
+			</span>
+		</div>
+		<!-- end logout button -->
+
+		<!-- search mobile button (this is hidden till mobile view port) -->
+		<div id="search-mobile" class="btn-header transparent pull-right hide">
+			<span> <a href="javascript:void(0)" title="Search"><i class="fa fa-search"></i></a> </span>
+		</div>
+		<!-- end search mobile button -->
+
+		<!-- input: search field -->
+		<form action="search.html" class="header-search pull-right hide">
+			<input id="search-fld"  type="text" name="param" placeholder="Buscar Requerimiento" data-autocomplete='[
+			"ActionScript",
+			"AppleScript",
+			"Asp",
+			"BASIC",
+			"C",
+			"C++",
+			"Clojure",
+			"COBOL",
+			"ColdFusion",
+			"Erlang",
+			"Fortran",
+			"Groovy",
+			"Haskell",
+			"Java",
+			"JavaScript",
+			"Lisp",
+			"Perl",
+			"PHP",
+			"Python",
+			"Ruby",
+			"Scala",
+			"Scheme"]'/>
+			<button type="submit">
+				<i class="fa fa-search"></i>
+			</button>
+			<a href="javascript:void(0);" id="cancel-search-js" title="Cancel Search"><i class="fa fa-times"></i></a>
+		</form>
+		<!-- end input: search field -->
+
+		<!-- fullscreen button -->
+		<div id="fullscreen" class="btn-header transparent pull-right">
+			<span> <a href="javascript:void(0);" data-action="launchFullscreen" title="Full Screen"><i class="fas fa-arrows-alt"></i></a> </span>
+		</div>
+		<!-- end fullscreen button -->
+		
+		<!-- multiple lang dropdown : find all flags in the flags page -->
+		<ul class="header-dropdown-list hidden-xs btn-header">
+			<li>
+				<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fas fa-puzzle-piece"></i> <i class="fa fa-angle-down"></i> </a>
+				<ul class="dropdown-menu pull-right">
+					<li th:each="m : ${#authentication.principal.modulos}">
+						<a th:href="@{'/../'} + ${#strings.toLowerCase(m.nombre)}" target="_blank">
+							<i th:class="${m.icono}" th:style="'color:'+${m.color}+';width:16px;text-align:right;margin-right:4px;'"></i>
+							<th:block th:text="${m.nombre}" th:remove="tag"></th:block>
+						</a>
+					</li>
+					<!-- <li>
+						<a href="http://localhost:8882/seguridad/inicio" target="_blank"><i class="fas fa-shield-alt" style="color:#008DC6"></i> SEGURIDAD</a>
+					</li>
+					<li>
+						<a href="http://localhost:8883/central/inicio" target="_blank"><i class="fas fa-database" style="color:#DFB56C"></i> CENTRAL</a>
+					</li> -->
+				</ul>
+			</li>
+		</ul>
+		<!-- end multiple lang -->
+
+	</div>
+	<!-- end pulled right: nav area -->
+
+</header>
+
+</html>

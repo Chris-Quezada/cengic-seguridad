@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html id="lock-page"
+		xmlns:th="http://www.thymeleaf.org" 
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+	<meta charset="utf-8"/>
+	<title>Login | <th:block th:text="${moduloNombre}" th:remove="tag"></th:block></title>
+	<meta name="description" content=""/>
+	<meta name="author" content=""/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+	
+	<!-- #CSS Links -->
+	<!-- Basic Styles -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/bootstrap.min.css}" href="../static/css/bootstrap.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/fontawesome-all.css}" href="../static/css/fontawesome-all.css"/>
+
+	<!-- SmartAdmin Styles : Caution! DO NOT change the order -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production-plugins.min.css}" href="../static/css/smartadmin-production-plugins.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production.min.css}" href="../static/css/smartadmin-production.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-skins.min.css}" href="../static/css/smartadmin-skins.min.css"/>
+
+	<!-- SmartAdmin RTL Support -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-rtl.min.css}" href="../static/css/smartadmin-rtl.min.css"/> 
+
+	<!-- page related CSS -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/lockscreen.min.css}" href="../static/css/lockscreen.min.css"/>
+
+	<!-- #FAVICONS -->
+	<link rel="shortcut icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/>
+	<link rel="icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/>
+
+	<!-- #GOOGLE FONT -->
+	<link href="https://fonts.googleapis.com/css?family=Overpass:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i" rel="stylesheet"/>
+	
+	
+	
+	<!-- Style nueva maqueta -->
+<!-- 	<link rel="shortcut icon" href="assets/imagenes/favicon.png"> -->
+
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/stylesheets/main.css}" href="../static/stylesheets/main.css"/> 
+	
+<!-- 	<link rel="stylesheet" type="text/css" media="screen"  th:href="@{/assets/icon/style.css}" href="../static/assets/icon/style.css"> -->
+<!--     <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet"> -->
+	
+    
+	
+	
+	
+	
+	
+	
+</head>
+	
+<body  style="background-image:url(assets/imagenes/bg_1.jpg) ">
+
+	<div id="main" role="main">
+	
+	<div class="container">
+      <div class="col-md-offset-4 col-md-4 col-sm-offset-2 col-sm-8">
+        <div class="box_form_g">
+          <div class="box_user_initial sombra color_box">
+            <figure>
+            <img th:src="@{/assets/imagenes/logo_mmm.png}" style="width: 150px;"/>
+            </figure>
+            					
+            <h3 style="font-size: 19px; margin-bottom: 3px;">SERVIDOR PERÚ</h3>
+            <h4 style="margin: 0; font-size: 16px;">Iniciar sesión</h4>
+
+            <form >
+              <div class="form-opt">
+                <input class="text-op" type="text" id="nombre" />
+                <label for="name">Email o usuario</label>
+              </div>
+              <div class="form-opt">
+                <input class="text-op" type="text" id="email" />
+                <label for="email">Contraseña </label>
+              </div>
+              <div class="form-opt">
+                <button name="ingresar" type="submit">
+                </button>
+                <div class="note">
+                  <a href="#">¿Has olvidado la contraseña?</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+		<!-- MAIN CONTENT -->
+		<form id="login-form" th:action="@{/login}" class="lockscreen animated flipInY" method="post">
+			<div class="logo">
+				<h1 class="semi-bold">
+					<a th:href="@{/}" style="color: #333;">
+						<i th:class="${moduloLogoIcono}" th:style="'color:'+${moduloLogoColor}"></i> <th:block th:text="${moduloNombre}" th:remove="tag"></th:block>
+					</a> 
+				</h1>
+			</div>
+			<div>
+<!-- 				<img th:src="@{/img/avatars/avatar_login.png}" src="../static/img/avatars/avatar_login.png" alt="" width="120" height="120" /> -->
+				<div>
+					<h1>
+						<i class="fa fa-user fa-2x text-muted air air-top-right hidden-mobile"></i> Iniciar Sesiónhgth
+						<small><i class="fa fa-lock text-muted"></i> Acceso Restringido </small>
+					</h1>
+					
+					<p class="text-muted">
+						<input type="text" name="username" placeholder="Usuario" class="form-control text-uppercase" autofocus="autofocus"/>
+					</p>
+
+					<div class="input-group">
+						<input class="form-control" type="password" name="password" placeholder="••••••••"/>
+						<div class="input-group-btn">
+							<button class="btn btn-primary" type="submit">
+								<i class="fas fa-sign-in-alt"></i>
+							</button>
+						</div>
+					</div>
+					<input type="checkbox" name="remember-me" checked="checked" value="true" class="hide"/>
+					
+					<div class="alert alert-danger fade in no-margin margin-top-10" th:if="${param.error}">
+		        		<button class="close" data-dismiss="alert"> × </button>
+						Usuario y/o contraseña incorrecta.
+		        	</div>
+					
+					<div class="alert alert-danger fade in no-margin margin-top-10" th:if="${param.denegado}">
+		        		<button class="close" data-dismiss="alert"> × </button>
+						Acceso denegado
+		        	</div>
+	        
+					<p class="no-margin margin-top-10">
+						<a th:href="@{/recuperar}"> Olvid&eacute; mi contrase&ntilde;a hh </a>
+					</p>
+				</div>
+
+			</div>
+			<p class="font-xs margin-top-10">
+				Copyright <th:block th:text="${moduloNombre}" th:remove="tag"></th:block> <th:block th:text="${moduloAnio}" th:remove="tag"></th:block>
+			</p>
+		</form>
+
+	</div>
+
+	<!--================================================== -->
+	<!-- nueva maqueta -->
+	<script th:src="@{/js/bootstrap-colequalizer.js}" src="../static/js/bootstrap-colequalizer.js"></script>
+	<script th:src="@{/js/col.js}" src="../static/js/col.js"></script>
+
+	<!-- PACE LOADER - turn this on if you want ajax loading to show (caution: uses lots of memory on iDevices)-->
+	<script th:src="@{/js/plugin/pace/pace.min.js}" src="../static/js/plugin/pace/pace.min.js"></script>
+	
+	<!-- Link to Google CDN's jQuery + jQueryUI; fall back to local -->
+	<script th:src="@{/js/libs/jquery-3.2.1.min.js}" src="../static/js/libs/jquery-3.2.1.min.js"></script>
+
+	<script th:src="@{/js/libs/jquery-ui.min.js}" src="../static/js/libs/jquery-ui.min.js"></script>	
+	
+	<!-- IMPORTANT: APP CONFIG -->
+	<script th:src="@{/js/app.config.js}" src="../static/js/app.config.js"></script>
+  
+	<!-- JS TOUCH : include this plugin for mobile drag / drop touch events 		
+	<script th:src="@{/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js}" src="../static/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js"></script> -->
+
+	<!-- BOOTSTRAP JS -->		
+	<script th:src="@{/js/bootstrap/bootstrap.min.js}" src="../static/js/bootstrap/bootstrap.min.js"></script>
+
+	<!-- JQUERY VALIDATE -->
+	<script th:src="@{/js/plugin/jquery-validate/jquery.validate.min.js}" src="../static/js/plugin/jquery-validate/jquery.validate.min.js"></script>
+	
+	<!-- JQUERY MASKED INPUT -->
+	<script th:src="@{/js/plugin/masked-input/jquery.maskedinput.min.js}" src="../static/js/plugin/masked-input/jquery.maskedinput.min.js"></script>
+	
+	<!--[if IE 8]>
+		
+		<h1>Your browser is out of date, please update your browser by going to www.microsoft.com/download</h1>
+		
+	<![endif]-->
+
+	<!-- MAIN APP JS FILE -->
+	<script th:src="@{/js/app.min.js}" src="../static/js/app.min.js"></script>
+
+	<script type="text/javascript">
+		//runAllForms();
+	
+		/*$(function() {
+			// Validation
+			$("#login-form").validate({
+				// Rules for form validation
+				rules : {
+					username : {
+						required : true
+					},
+					password : {
+						required : true,
+						minlength : 6,
+						maxlength : 20
+					}
+				},
+	
+				// Messages for form validation
+				messages : {
+					username : {
+						required : 'Ingresar Usuario o E-mail'
+					},
+					password : {
+						required : 'Ingresar Contraseña'
+					}
+				},
+	
+				// Do not change code below
+				errorPlacement : function(error, element) {
+					error.insertAfter(element.parent());
+				}
+			});
+		}); */
+	</script>
+
+</body>
+
+</html>

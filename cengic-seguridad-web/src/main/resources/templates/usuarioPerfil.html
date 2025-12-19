@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<title th:text="${usuarioForm.usuario}"></title>
+</head>
+<body>
+	
+<div layout:fragment="content">
+	<div id="ribbon">
+		<span class="ribbon-button-alignment"> 
+			<span id="refresh" class="btn btn-ribbon" onclick="window.location.reload()">
+				<i class="fas fa-sync-alt"></i>
+			</span> 
+		</span>
+		<ol class="breadcrumb">
+			<li>Inicio</li>
+			<li>Usuario</li>
+			<li><span th:text="${usuarioForm.usuario}" th:remove="tag"></span></li>
+		</ol>
+	</div>
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title">
+					<i class="fa-fw fa fas fa-user"></i> 
+					Usuario <span>&gt; <span th:text="${usuarioForm.usuario}" th:remove="tag"></span></span>
+					<input type="hidden" id="usuarioId" th:value="${usuarioForm.id}"/> 
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+					<li class="sparks-info">
+						<h5> M&Oacute;DULOS 
+							<span class="txt-color-blue"><i class="fas fa-puzzle-piece"></i> 
+								<span th:text="${resumen.modulos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> ROLES 
+							<span class="txt-color-purple"><i class="fas fa-project-diagram"></i> 
+								<span th:text="${resumen.roles}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> USUARIOS 
+							<span class="txt-color-greenDark"><i class="fas fa-users"></i> 
+								<span th:text="${resumen.usuarios}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> PERMISOS 
+							<span class="txt-color-redLight"><i class="fas fa-lock"></i> 
+								<span th:text="${resumen.permisos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<!-- Widget ID (each widget will need unique ID)-->
+					<div class="jarviswidget" 
+						data-widget-editbutton="false" 
+						data-widget-colorbutton="false" 
+						data-widget-deletebutton="false"
+						data-widget-fullscreenbutton="false"
+						data-widget-togglebutton="false">
+						<header class="wrapper">
+							<ul id="widget-tab-1" class="nav nav-tabs">
+								<li class="active">
+									<a data-toggle="tab" href="#datos"> 
+										<i class="fa-lg far fa-edit"></i> Datos
+									</a>
+								</li>
+								<li th:if="${usuarioForm.id!=0}">
+									<a data-toggle="tab" href="#accesos"> 
+										<i class="fa-lg far fa-eye"></i> Accesos
+									</a>
+								</li>
+<!--								<li>-->
+<!--									<a data-toggle="tab" href="#alcance"> -->
+<!--										<i class="fa-lg fas fa-globe"></i> Alcance-->
+<!--									</a>-->
+<!--								</li>-->
+							</ul>	
+						</header>
+
+						<!-- widget div-->
+						<div>
+							
+							<!-- widget edit box -->
+							<div class="jarviswidget-editbox">
+								<!-- This area used as dropdown edit box -->
+								
+							</div>
+							<!-- end widget edit box -->
+							
+							<!-- widget content -->
+							<div class="widget-body">
+
+								<!-- widget body text-->
+								<div class="tab-content">
+									<div class="tab-pane fade in active" id="datos">
+										<form th:replace="usuarioPerfilDatosForm :: usuarioPerfilDatosForm"></form>
+									</div>
+									<div class="tab-pane fade" id="accesos">
+										<div th:replace="usuarioPerfilAccesosForm :: usuarioPerfilAccesosForm"
+											th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-VER-ACCESOS-DE-USUARIO')}"></div>
+									</div>									
+<!--									<div class="tab-pane fade" id="alcance">-->
+<!--										<form th:replace="usuarioPerfilAlcanceForm :: usuarioPerfilAlcanceForm"></form>-->
+<!--									</div>-->
+								</div>
+								<!-- end widget body text-->
+							</div>
+							<!-- end widget content -->
+							
+						</div>
+						<!-- end widget div -->
+						
+					</div>
+					<!-- end widget -->
+				</article>
+			</div>
+		</section>
+	</div>
+	<div th:replace="moduloModalAgregar :: moduloModalAgregar"></div>
+	<div th:replace="rolModal :: rolModal"></div>
+	<div th:replace="permisoModalAgregar :: permisoModalAgregar"></div>
+</div>
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script th:src="@{/js/pages/usuarioPerfil.js}" src="../static/js/pages/usuarioPerfil.js"></script>
+	<script th:src="@{/js/pages/usuarioPerfilDatos.js}" src="../static/js/pages/usuarioPerfilDatos.js"></script>
+	
+	<script type="text/javascript" th:inline="javascript">
+	//<![CDATA[
+		
+		$(document).ready(function() {
+			var usuarioModulosTable = $('#usuarioModulosTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'pageLength': 10,
+				'ajax' : {
+					url : contextPath + 'usuarios/modulos/list/ajax',
+					type : 'post',
+					data: function(d) {
+						d.usuarioId = $("#usuarioId").val();
+					}
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						"class" : '',
+						"width" : "150px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							var hasDelete = /*[[${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-MODULO-DE-USUARIO')}]]*/'';
+							var deleteButton = '';
+							if (hasDelete) {
+								deleteButton = '<button class="btn btn-danger btn-xs" onclick="eliminarModulo(\''+data.modulo.id+'\',\''+data.modulo.nombre+'\')"><i class="fas fa-eraser"></i> Eliminar</button>';
+							}
+							
+							return deleteButton;
+						}
+					},
+					{ 
+						"title" : "Nombre", 
+						"width" : "250px", 
+						"data": "modulo.nombre"
+					},
+					{ "title" : "Descripci&oacute;n", "width" : "450px", "data": "modulo.descripcion" },
+				],
+				'order' : [1, 'asc']
+			});
+			
+			
+			$('#usuarioModulosTable tbody').on('click', 'tr', function() {
+				// unselect
+				if ($(this).hasClass('selected')) {
+					$(this).removeClass('selected');
+					$('#usuarioPerfilPermisos').addClass('hide');
+				} 
+				// select
+				else {
+					usuarioModulosTable.$('tr.selected').removeClass('selected');
+					$(this).addClass('selected');
+					$('#usuarioPerfilPermisos').removeClass('hide');
+					
+					var d = usuarioModulosTable.row(this).data();
+					$("#usuarioPerfilRolForm #moduloId").val(d.modulo.id);
+					$("#usuarioPerfilRolForm #moduloNombre").html(d.modulo.nombre);
+					$("#usuarioPerfilRolForm #rolId").val(d.rol.id);
+					$("#usuarioPerfilRolForm #rolNombre").val(d.rol.nombre);
+					
+					$('#usuarioPermisosTable').DataTable().ajax.reload();
+				}
+			});
+			
+			
+			$('#usuarioModulosTable tbody').on('click', 'button', function(e) {
+				e.stopPropagation();
+			});
+			
+			
+			$('#rolesModalTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'serverSide' : true,
+				"processing": true,
+				"pageLength": 20,
+				'autoWidth': false,
+				'ajax' : {
+					url : contextPath + 'roles/list/ajax',
+					type : 'post',
+				    data : function(d) {
+				    	d.filNombre = $("#filNombre").val();
+				    	d.filDescripcion = $("#filDescripcion").val();
+				    	d.filModulo = $("#moduloId").val();
+				    }
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						"class" : '',
+						"width" : "160px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							return '<button class="seleccionarRolButton btn btn-success btn-xs" data-id="'+data.id+'" data-nombre="'+data.nombre+'"><i class="fas fa-check"></i> Seleccionar</button>';
+						}
+					},
+					{ "title" : "Nombre", "width" : "150px", "data": "nombre" },
+					{ "title" : "Descripci&oacute;n", "width" : "200px", "data": "descripcion" },
+				],
+				'order' : [1, 'asc']
+			});
+			
+			
+			$("#filButtonModalRoles").click(function() {
+				$('#rolesModalTable').DataTable().ajax.reload();
+			});
+			
+			
+			$('#usuarioPermisosTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'pageLength': 10,
+				'ajax' : {
+					url : contextPath + 'usuarios/permisos/list/ajax',
+					type : 'post',
+					data: function(d) {
+						d.moduloId = $("#moduloId").val();
+						d.usuarioId = $("#usuarioId").val();
+					}
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						"class" : '',
+						"width" : "150px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							var hasDelete = /*[[${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-PERMISO-DE-MODULO-DE-USUARIO')}]]*/'';
+							var deleteButton = '';
+							if (hasDelete) {
+								deleteButton = '<button class="btn btn-danger btn-xs" onclick="eliminarPermiso(\''+data.id+'\',\''+data.nombre+'\')"><i class="fas fa-eraser"></i> Eliminar</button>';
+							}
+							
+							return deleteButton;
+						}
+					},
+					{ "title" : "C&oacute;digo", "width" : "250px", "data": "codigo" },
+					{ "title" : "Nombre", "width" : "250px", "data": "nombre" },
+					{ "title" : "Descripci&oacute;n", "width" : "450px", "data": "descripcion" },
+				],
+				'order' : [1, 'asc']
+			});
+			
+		});
+		
+	//]]>
+	</script>
+	
+	<script th:src="@{/js/pages/usuarioPerfilAccesos.js}" src="../static/js/pages/usuarioPerfilAccesos.js"></script>
+	<script th:src="@{/js/pages/moduloModalAgregar.js}" src="../static/js/pages/moduloModalAgregar.js"></script>
+	<script th:src="@{/js/pages/permisoModalAgregar.js}" src="../static/js/pages/permisoModalAgregar.js"></script>
+	<script th:src="@{/js/pages/usuarioPerfilAlcance.js}" src="../static/js/pages/usuarioPerfilAlcance.js"></script>
+</th:block>
+
+</body>
+</html>

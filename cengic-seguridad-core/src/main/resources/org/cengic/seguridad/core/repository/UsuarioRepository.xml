@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.cengic.seguridad.core.repository.UsuarioRepository">
+<!-- YA ESTA -->
+	<insert id="insertar" statementType="CALLABLE" parameterType="Usuario">
+		{CALL InsertarUsuario(
+			#{nombres},
+			#{apellidos},
+			#{usuario},
+			#{celular},
+			#{email},
+			#{activo},
+			#{expirado},
+			#{bloqueado},
+			#{contrasenaExpirada},
+			#{usuarioCreacion.id},
+			#{id, mode=INOUT, jdbcType=INTEGER}
+		)}
+	</insert>
+	<!-- YA ESTA -->
+	<update id="actualizar" statementType="CALLABLE" parameterType="Usuario">
+		{CALL ActualizarUsuario(
+			#{nombres},
+			#{apellidos},
+			#{usuario},
+			#{celular},
+			#{email},
+			#{activo},
+			#{expirado},
+			#{bloqueado},
+			#{contrasenaExpirada},
+			#{usuarioModificacion.id},
+			#{id}
+		)}
+	</update>
+
+<!-- YA ESTA -->	
+	<delete id="eliminar" statementType="CALLABLE" parameterType="Usuario">
+		{CALL EliminarUsuario(
+			#{usuarioEliminacion.id},
+			#{id}
+		)}
+	</delete>
+	
+	<!-- 	YA ESTA === -->
+	<update id="actualizarContrasena" statementType="CALLABLE" parameterType="Usuario">
+		{CALL ActualizarUsuarioContrasena(
+			#{id},
+			#{contrasena},
+			#{usuarioModificacion.id}
+		)}
+	</update>
+<!-- 	YA ESTA === -->
+	<update id="actualizarActivo" statementType="CALLABLE" parameterType="Usuario">
+		{CALL ActualizarUsuarioActivo(
+			#{activo},
+			#{usuarioModificacion.id},
+			#{id}
+		)}
+	</update>
+	
+<!-- 	YA ESTA  ==== -->
+	<select id="getUsuarios" statementType="CALLABLE" resultMap="usuarioResultMap">
+		{CALL GetUsuariosBuscar(
+			<!-- filtros -->
+			#{usuario.nombres},
+			#{usuario.apellidos},
+			#{usuario.usuario},
+			#{usuario.email},
+			<!-- paginacion -->
+			#{paginacion.colOrderBy},
+			#{paginacion.colOrderByDir},
+			#{paginacion.pagDesde},
+			#{paginacion.cantidadPag},
+			<!-- rows -->
+			#{usuario.rows, jdbcType=INTEGER, mode=INOUT}
+		)}
+	</select>
+<!-- 	YA ESTA  ==== -->
+	<select id="getUsuarioByUsuarioAndModulo" statementType="CALLABLE" resultMap="usuarioResultMap">
+		{CALL GetUsuarioByUsuarioAndModulo(#{usuario}, #{modulo})}
+	</select>
+	
+	<resultMap type="Usuario" id="usuarioResultMap">
+		<id column="UsuarioId" property="id" />
+		<result column="Nombres" property="nombres" />
+		<result column="Apellidos" property="apellidos" />
+		<result column="Usuario" property="usuario" /><!-- 	YA ESTA  ==== -->
+		<result column="Contrasena" property="contrasena" />
+		<result column="Celular" property="celular" />
+		<result column="Email" property="email" />
+		<result column="Idioma" property="idioma" />
+		<result column="Pais" property="pais.codigo" />
+		<result column="Activo" property="activo" />
+		<result column="Expirado" property="expirado" />
+		<result column="Bloqueado" property="bloqueado" />
+		<result column="ContrasenaExpirada" property="contrasenaExpirada" />
+		<result column="Token" property="token" />
+<!-- 		<result column="GrupoPaisAlcanceId" property="grupoPaisAlcance.id" /> -->
+<!-- 		<result column="GrupoPaisAlcanceNombre" property="grupoPaisAlcance.nombre" /> -->
+<!-- 		<result column="PaisAlcanceCodigo" property="paisAlcance.codigo" /> -->
+<!-- 		<result column="PaisAlcanceNombre" property="paisAlcance.nombre" /> -->
+<!-- 		<result column="GrupoZonaAlcanceId" property="grupoZonaAlcance.id" /> -->
+<!-- 		<result column="GrupoZonaAlcanceNombre" property="grupoZonaAlcance.nombre" /> -->
+<!-- 		<result column="ZonaAlcanceId" property="zonaAlcance.id" /> -->
+<!-- 		<result column="ZonaAlcanceNombre" property="zonaAlcance.nombre" /> -->
+<!-- 		<result column="CongregacionAlcanceId" property="congregacionAlcance.id" /> -->
+<!-- 		<result column="CongregacionAlcanceNombre" property="congregacionAlcance.nombre" /> -->
+<!-- 		<result column="localidadId" property="congregacionAlcance.localidadId" /> -->
+<!-- 		<result column="localidad" property="congregacionAlcance.localidad" /> -->
+<!-- 		<result column="PastorId" property="congregacionAlcance.pastor.id" /> -->
+<!-- 		<result column="Pastor" property="congregacionAlcance.pastor.nombres" /> -->
+		<result column="TipoAlcance" property="tipoAlcance" />
+		<result column="UltimoAcceso" property="ultimoAcceso" />
+	</resultMap>
+	
+<!-- 	YA ESTA  ===== -->
+	<select id="getUsuarioByUsuario" statementType="CALLABLE" resultMap="usuarioByResultMap">
+		{CALL GetUsuarioByUsuario(#{usuario})}
+	</select>
+	
+	<resultMap type="Usuario" id="usuarioByResultMap">
+		<id column="UsuarioId" property="id" />
+		<result column="Nombres" property="nombres" />
+		<result column="Apellidos" property="apellidos" />
+		<result column="Usuario" property="usuario" />
+		<result column="Contrasena" property="contrasena" />
+		<result column="Celular" property="celular" />
+		<result column="Email" property="email" />
+		<result column="Idioma" property="idioma" />
+		<result column="Pais" property="pais.codigo" />
+		<result column="Activo" property="activo" />
+		<result column="Expirado" property="expirado" />
+		<result column="Bloqueado" property="bloqueado" />
+		<result column="ContrasenaExpirada" property="contrasenaExpirada" />
+		<result column="Token" property="token" />
+<!-- 		<result column="GrupoPaisAlcanceId" property="grupoPaisAlcance.id" /> -->
+<!-- 		<result column="GrupoPaisAlcanceNombre" property="grupoPaisAlcance.nombre" /> -->
+<!-- 		<result column="PaisAlcanceCodigo" property="paisAlcance.codigo" /> -->
+<!-- 		<result column="PaisAlcanceNombre" property="paisAlcance.nombre" /> -->
+<!-- 		<result column="GrupoZonaAlcanceId" property="grupoZonaAlcance.id" /> -->
+<!-- 		<result column="GrupoZonaAlcanceNombre" property="grupoZonaAlcance.nombre" /> -->
+<!-- 		<result column="ZonaAlcanceId" property="zonaAlcance.id" /> -->
+<!-- 		<result column="ZonaAlcanceNombre" property="zonaAlcance.nombre" /> -->
+<!-- 		<result column="CongregacionAlcanceId" property="congregacionAlcance.id" /> -->
+<!-- 		<result column="CongregacionAlcanceNombre" property="congregacionAlcance.nombre" /> -->
+<!-- 		<result column="localidadId" property="congregacionAlcance.localidadId" /> -->
+<!-- 		<result column="localidad" property="congregacionAlcance.localidad" /> -->
+<!-- 		<result column="PastorId" property="congregacionAlcance.pastor.id" /> -->
+<!-- 		<result column="Pastor" property="congregacionAlcance.pastor.nombres" /> -->
+		<result column="TipoAlcance" property="tipoAlcance" />
+		<result column="UltimoAcceso" property="ultimoAcceso" />
+	 </resultMap>
+	
+	
+
+</mapper>

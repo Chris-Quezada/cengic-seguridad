@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es-pe" 
+	xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+	
+<head>
+	<meta charset="utf-8"/>
+	<!--<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">-->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+
+	<title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE " th:text="${@environment.getProperty('modulo.nombre')}"></title>
+	<meta name="description" content=""/>
+	<meta name="author" content=""/>
+		
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+
+
+	<!-- Favicon -->
+    <link rel="shortcut icon" href="assets/imagenes/favicon.png"/>
+
+    <!-- Style nueva maqueta -->
+    <link rel="stylesheet" type="text/css" media="screen"  th:href="@{/stylesheets/main.css}" href="../static/stylesheets/main.css"/>
+<!-- 	<link rel="stylesheet" type="text/css" media="screen"  th:href="@{/assets/icon/style.css}" href="../static/assets/icon/style.css"> -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap"/>
+
+
+	<!-- Basic Styles -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/bootstrap.min.css}" href="../static/css/bootstrap.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/fontawesome-all.css}" href="../static/css/fontawesome-all.css"/>
+
+	<!-- SmartAdmin Styles : Caution! DO NOT change the order -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production-plugins.min.css}" href="../static/css/smartadmin-production-plugins.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production.min.css}" href="../static/css/smartadmin-production.min.css"/>
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-skins.min.css}" href="../static/css/smartadmin-skins.min.css"/>
+
+	<!-- SmartAdmin RTL Support  -->
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-rtl.min.css}" href="../static/css/smartadmin-rtl.min.css"/>
+
+	<link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/styles.css}" href="../static/css/styles.css"/>
+	<link th:href="@{/css/plugin/sweetalert/sweetalert2.min.css}" href="../static/css/plugin/sweetalert/sweetalert2.min.css" rel="stylesheet"/>
+	<link th:href="@{/css/plugin/croppie/croppie.css}" href="../static/css/plugin/croppie/croppie.css" rel="stylesheet"/>
+	<th:block layout:fragment="styles"></th:block>
+
+	<!-- FAVICONS -->
+	<link rel="shortcut icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/>
+	<link rel="icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/>
+
+	<!-- GOOGLE FONT -->
+	<link href="https://fonts.googleapis.com/css?family=Overpass:100,100i,200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet"/>
+	
+</head>
+<body class="smart-style-2 fixed-header" style="height: auto !important;">
+
+	<!-- HEADER -->
+	<header id="header" th:replace="fragments/header :: header"></header>
+	<!-- END HEADER -->
+	
+	<!-- Left panel : Navigation area -->
+	<!-- Note: This width of the aside area can be adjusted through LESS variables -->
+	<aside id="left-panel" th:replace="fragments/navigation :: navigation"></aside>
+	<!-- END NAVIGATION -->
+	
+	<!-- MAIN PANEL -->
+	<div id="main" role="main">
+		<div layout:fragment="content"></div>
+	</div>
+	<!-- END MAIN PANEL -->
+
+	<!-- PAGE FOOTER -->
+	<div class="page-footer" th:replace="fragments/footer :: footer"></div>
+	<!-- END PAGE FOOTER -->
+
+	<!--================================================== -->
+
+	<!-- PACE LOADER - turn this on if you want ajax loading to show (caution: uses lots of memory on iDevices)-->
+	<script th:src="@{/js/plugin/pace/pace.min.js}" src="../static/js/plugin/pace/pace.min.js"></script>
+	
+	<!-- Link to Google CDN's jQuery + jQueryUI; fall back to local -->
+	<script th:src="@{/js/libs/jquery-3.2.1.min.js}" src="../static/js/libs/jquery-3.2.1.min.js"></script>
+	
+	<script th:src="@{/js/libs/jquery-ui.min.js}" src="../static/js/libs/jquery-ui.min.js"></script>
+	
+	<!-- IMPORTANT: APP CONFIG -->
+	<script th:src="@{/js/app.config.js}" src="../static/js/app.config.js"></script>
+	
+	<!-- JS TOUCH : include this plugin for mobile drag / drop touch events-->
+	<script th:src="@{/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js}" src="../static/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js"></script> 
+	
+	<!-- BOOTSTRAP JS -->
+	<script th:src="@{/js/bootstrap/bootstrap.min.js}" src="../static/js/bootstrap/bootstrap.min.js"></script>
+
+	<!-- CUSTOM NOTIFICATION -->
+	<script th:src="@{/js/notification/SmartNotification.min.js}" src="../static/js/notification/SmartNotification.min.js"></script>
+
+	<!-- JARVIS WIDGETS -->
+	<script th:src="@{/js/smartwidgets/jarvis.widget.min.js}" src="../static/js/smartwidgets/jarvis.widget.min.js"></script>
+
+	<!-- EASY PIE CHARTS -->
+	<script th:src="@{/js/plugin/easy-pie-chart/jquery.easy-pie-chart.min.js}" src="../static/js/plugin/easy-pie-chart/jquery.easy-pie-chart.min.js"></script>
+
+	<!-- SPARKLINES -->
+	<script th:src="@{/js/plugin/sparkline/jquery.sparkline.min.js}" src="../static/js/plugin/sparkline/jquery.sparkline.min.js"></script>
+
+	<!-- JQUERY VALIDATE -->
+	<script th:src="@{/js/plugin/jquery-validate/jquery.validate.min.js}" src="../static/js/plugin/jquery-validate/jquery.validate.min.js"></script>
+
+	<!-- JQUERY MASKED INPUT -->
+	<script th:src="@{/js/plugin/masked-input/jquery.maskedinput.min.js}" src="../static//js/plugin/masked-input/jquery.maskedinput.min.js"></script>
+
+	<!-- JQUERY SELECT2 INPUT -->
+	<script th:src="@{/js/plugin/select2/select2.min.js}" src="../static/js/plugin/select2/select2.min.js"></script>
+
+	<!-- JQUERY UI + Bootstrap Slider -->
+	<script th:src="@{/js/plugin/bootstrap-slider/bootstrap-slider.min.js}" src="../static/js/plugin/bootstrap-slider/bootstrap-slider.min.js"></script>
+
+	<!-- browser msie issue fix -->
+	<script th:src="@{/js/plugin/msie-fix/jquery.mb.browser.min.js}" src="../static/js/plugin/msie-fix/jquery.mb.browser.min.js"></script>
+
+	<!-- FastClick: For mobile devices -->
+	<script th:src="@{/js/plugin/fastclick/fastclick.min.js}" src="../static/js/plugin/fastclick/fastclick.min.js"></script>
+
+
+
+<!-- nueva maqueta -->
+<script th:src="@{/js/bootstrap-colequalizer.js}" src="../static/js/bootstrap-colequalizer.js"></script>
+<script th:src="@{/js/col.js}" src="../static/js/col.js"></script>
+
+	<!--[if IE 8]>
+
+	<h1>Your browser is out of date, please update your browser by going to www.microsoft.com/download</h1>
+
+	<![endif]-->
+
+	<a id="contextPath" th:href="@{/}" class="hidden"></a>
+
+	<!-- MAIN APP JS FILE -->
+	<script th:src="@{/js/app.min.js}" src="../static/js/app.min.js"></script>
+
+	<!-- PAGE RELATED PLUGIN(S) -->
+	<script th:src="@{/js/plugin/sweetalert/sweetalert2.min.js}" src="../static/js/plugin/sweetalert/sweetalert2.min.js"></script>
+	<script th:src="@{/js/plugin/croppie/croppie.min.js}" src="../static/js/plugin/croppie/croppie.min.js"></script>
+	<script th:src="@{/js/plugin/datatables/jquery.dataTables.min.js}" src="../static/js/plugin/datatables/jquery.dataTables.min.js"></script>
+	<script th:src="@{/js/plugin/datatables/dataTables.bootstrap.min.js}" src="../static/js/plugin/datatables/dataTables.bootstrap.min.js"></script>
+	<script th:src="@{/js/plugin/bootstrapvalidator/bootstrapValidator0.5.2.min.js}" src="../static/js/plugin/bootstrapvalidator/bootstrapValidator0.5.2.min.js"></script>
+	<script th:src="@{/js/main.js}" src="../static/js/main.js"></script>
+	<script th:src="@{/js/pdfobject.min.js}" src="../static/js/pdfobject.min.js"></script>
+	
+<!-- 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script> -->
+	
+	<script type="text/javascript" th:inline="javascript">
+	//<![CDATA[
+		$(document).ajaxStart(function() { Pace.restart(); });
+
+		$(document).ready(function() {
+		 	
+			/* DO NOT REMOVE : GLOBAL FUNCTIONS!
+			 *
+			 * pageSetUp(); WILL CALL THE FOLLOWING FUNCTIONS
+			 *
+			 * // activate tooltips
+			 * $("[rel=tooltip]").tooltip();
+			 *
+			 * // activate popovers
+			 * $("[rel=popover]").popover();
+			 *
+			 * // activate popovers with hover states
+			 * $("[rel=popover-hover]").popover({ trigger: "hover" });
+			 *
+			 * // activate inline charts
+			 * runAllCharts();
+			 *
+			 * // setup widgets
+			 * setup_widgets_desktop();
+			 *
+			 * // run form elements
+			 * runAllForms();
+			 *
+			 ********************************
+			 *
+			 * pageSetUp() is needed whenever you load a page.
+			 * It initializes and checks for all basic elements of the page
+			 * and makes rendering easier.
+			 *
+			 */
+			
+			 pageSetUp();
+	
+			/*
+			 * ALL PAGE RELATED SCRIPTS CAN GO BELOW HERE
+			 * eg alert("my home function");
+			 * 
+			 * var pagefunction = function() {
+			 *   ...
+			 * }
+			 * loadScript("js/plugin/_PLUGIN_NAME_.js", pagefunction);
+			 * 
+			 * TO LOAD A SCRIPT:
+			 * var pagefunction = function (){ 
+			 *  loadScript(".../plugin.js", run_after_loaded);	
+			 * }
+			 * 
+			 * OR
+			 * 
+			 * loadScript(".../plugin.js", run_after_loaded);
+			 */
+			
+		});
+
+		$('#userLogout').click(function (e) { 
+			var nombreLogin = /*[[${#httpServletRequest.userPrincipal.principal.nombres}]]*/'';
+			$.SmartMessageBox({ 
+				title: "<i class='fas fa-sign-out-alt txt-color-orangeDark'></i> Cerrar sesión de <span class='txt-color-orangeDark'><strong>"+nombreLogin+"</strong></span>",
+				content: "¿Est&aacute; seguro de cerrar sesi&oacute;n?", 
+				buttons: '[No][Si]' 
+			}, 
+			function (ButtonPressed) { 
+				if (ButtonPressed === "Si") {
+					window.location.href = /*[[@{/salir}]]*/'';
+				} 
+			}); 
+			e.preventDefault(); 
+		});
+
+	//]]>
+	</script>
+
+	<th:block layout:fragment="scripts"></th:block>
+
+	<!-- Your GOOGLE ANALYTICS CODE Below -->
+	<script type="text/javascript">
+		/* var _gaq = _gaq || [];
+		_gaq.push(['_setAccount', 'UA-XXXXXXXX-X']);
+		_gaq.push(['_trackPageview']);
+
+		(function() {
+			var ga = document.createElement('script');
+			ga.type = 'text/javascript';
+			ga.async = true;
+			ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+			var s = document.getElementsByTagName('script')[0];
+			s.parentNode.insertBefore(ga, s);
+		})(); */
+
+	</script>
+</body>
+</html>

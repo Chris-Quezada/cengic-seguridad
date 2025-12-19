@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.cengic.seguridad.core.repository.PermisoRepository">
+<!-- YA ESTA === -->
+	<insert id="insertar" statementType="CALLABLE" parameterType="Permiso">
+		{CALL InsertarPermiso(
+			#{codigo},
+			#{nombre},
+			#{descripcion},
+			#{modulo.id},
+			#{usuarioCreacion.id},
+			#{id, mode=INOUT, jdbcType=INTEGER}
+		)}
+	</insert>
+<!-- YA ESTA === -->	
+	<update id="actualizar" statementType="CALLABLE" parameterType="Permiso">
+		{CALL ActualizarPermiso(
+			#{codigo},
+			#{nombre},
+			#{descripcion},
+			#{modulo.id},
+			#{usuarioModificacion.id},
+			#{id}
+		)}
+	</update>
+<!-- YA ESTA === -->	
+	<delete id="eliminar" statementType="CALLABLE" parameterType="Permiso">
+		{CALL EliminarPermiso(
+			#{usuarioEliminacion.id},
+			#{id}
+		)}
+	</delete>
+<!-- YA ESTA === -->	
+	<select id="getPermisoById" statementType="CALLABLE" resultMap="permisoResultMap">
+		{CALL GetPermisoById(
+			#{id}
+		)}
+	</select>
+<!-- YA ESTA ===	 -->
+	<select id="getPermisoByCodigo" statementType="CALLABLE" resultMap="permisoResultMap">
+		{CALL GetPermisoByCodigo(
+			#{codigo}
+		)}
+	</select>
+<!-- YA ESTA======= -->
+	<select id="getPermisos" statementType="CALLABLE" resultMap="permisoResultMap">
+		{CALL GetPermisosBuscar(
+			<!-- filtros -->
+			#{permiso.codigo},
+			#{permiso.nombre},
+			#{permiso.modulo.id},
+			<!-- paginacion -->
+			#{paginacion.colOrderBy},
+			#{paginacion.colOrderByDir},
+			#{paginacion.pagDesde},
+			#{paginacion.cantidadPag},
+			<!-- rows -->
+			#{permiso.rows, jdbcType=INTEGER, mode=INOUT}
+		)}
+	</select>
+<!-- 	YA ESTA =============== -->
+	<select id="getPermisosByModuloIdUsuarioId" statementType="CALLABLE" resultMap="permisoResultMap">
+		{CALL GetPermisosByModuloIdUsuarioId(
+			#{moduloId},
+			#{usuarioId}
+		)}
+	</select>
+<!-- 	YA ESTA == -->
+	<select id="getPermisosByModuloUsuario" statementType="CALLABLE" resultMap="permisoResultMap">
+		{CALL GetPermisosByModuloUsuario(
+			#{modulo},
+			#{usuario}
+		)}
+	</select>
+	
+	<resultMap type="Permiso" id="permisoResultMap">
+		<id column="PermisoId" property="id" />
+		<result column="Nombre" property="nombre" />
+		<result column="Codigo" property="codigo" />
+		<result column="Descripcion" property="descripcion" />
+		<result column="ModuloId" property="modulo.id" />
+		<result column="ModuloNombre" property="modulo.nombre" />
+	</resultMap>
+<!-- YA ESTA ===== -->
+	<insert id="insertarUsuarioPermiso" statementType="CALLABLE" parameterType="UsuarioPermiso">
+		{CALL InsertarUsuarioPermiso(
+			#{modulo.id},
+			#{permiso.id},
+			#{usuario.id},
+			#{usuarioCreacion.id}
+		)}
+	</insert>
+<!-- 	YA ESTA ======= -->
+	<delete id="eliminarUsuarioPermiso" statementType="CALLABLE" parameterType="UsuarioPermiso">
+		{CALL EliminarUsuarioPermiso(
+			#{modulo.id},
+			#{permiso.id},
+			#{usuario.id}
+		)}
+	</delete>
+
+</mapper>

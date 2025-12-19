@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<title>M&oacute;dulos</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+	<div id="ribbon">
+		<span class="ribbon-button-alignment"> 
+			<span id="refresh" class="btn btn-ribbon">
+				<i class="fas fa-sync-alt"></i>
+			</span> 
+		</span>
+		<ol class="breadcrumb">
+			<li>Inicio</li>
+			<li>M&oacute;dulos</li>
+		</ol>
+	</div>
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title txt-color-blueDark">
+					<i class="fa-fw fa fas fa-puzzle-piece"></i>
+					M&oacute;dulos <span>&gt; Listado total </span>
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+					<li class="sparks-info">
+						<h5> M&Oacute;DULOS 
+							<span class="txt-color-blue"><i class="fas fa-puzzle-piece"></i> 
+								<span th:text="${resumen.modulos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> ROLES 
+							<span class="txt-color-purple"><i class="fas fa-project-diagram"></i> 
+								<span th:text="${resumen.roles}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> USUARIOS 
+							<span class="txt-color-greenDark"><i class="fas fa-users"></i> 
+								<span th:text="${resumen.usuarios}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> PERMISOS 
+							<span class="txt-color-redLight"><i class="fas fa-lock"></i> 
+								<span th:text="${resumen.permisos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-sm-12">
+					<div id="wid-id-0" 
+						class="jarviswidget" 
+						data-widget-editbutton="false" 
+						data-widget-colorbutton="false" 
+						data-widget-deletebutton="false"
+						data-widget-fullscreenbutton="false"
+						data-widget-togglebutton="false">
+						<header>
+							<span class="widget-icon"> <i class="fa fa-filter"></i> </span>
+							<h2> Filtrar </h2>
+							<div class="widget-toolbar" 
+								role="menu"
+								th:if="${#authentication.principal.id==0 or
+										 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-AGREGAR-MODULO')}">
+								<button id="agregarModulo" class="btn btn-success">
+									<i class="fas fa-plus"></i> Agregar M&oacute;dulo
+								</button>
+							</div>
+						</header>
+						<div>
+							<div class="jarviswidget-editbox">
+							</div>
+							<div class="widget-body no-padding">
+								<div class="widget-body-toolbar"
+									th:if="${#authentication.principal.id==0 or
+										 	 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-BUSCAR-MODULOS')}">
+									<form class="form-inline">
+										<fieldset>
+											<div class="form-group">
+												<label for="filNombre">Nombre</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filNombre" placeholder="Nombre"/>
+											</div>
+											<div class="form-group">
+												<label for="filDescripcion">Descripci&oacute;n</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filDescripcion" placeholder="Descripci&oacute;n"/>
+											</div>
+											<div class="form-group bottom">
+												<button type="button" class="btn btn-primary btn-sm" id="filButtonModulos">
+													<i class="fas fa-search"></i> Buscar
+												</button>
+											</div>
+										</fieldset>
+									</form>
+								</div>
+								<table th:replace="moduloTable :: moduloTable"></table>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+	</div>
+	<div th:replace="moduloForm :: moduloModal"></div>
+</div>	
+
+<th:block layout:fragment="styles">
+	<link th:href="@{/css/plugin/bootstrap-colorpicker/bootstrap-colorpicker.min.css}" rel="stylesheet"/>
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script th:src="@{/js/plugin/colorpicker/bootstrap-colorpicker.min.js}" src="../static/js/plugin/colorpicker/bootstrap-colorpicker.min.js"></script>
+	<script type="text/javascript" th:inline="javascript">
+	//<![CDATA[
+		$(document).ready(function() {
+			var puedeEditarEliminar = /*[[${#authentication.principal.id==0 or
+			    #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-EDITAR-MODULO') or
+			    #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-MODULO')}]]*/ false;
+
+			$('#modulosTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'serverSide' : true,
+				"processing": true,
+				"pageLength": 20,
+				'ajax' : {
+					url : contextPath + 'modulos/list/ajax',
+					type : 'post',
+				    data : function(d) {
+				    	d.filNombre = $("#filNombre").val();
+				    	d.filDescripcion = $("#filDescripcion").val();
+				    }
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						"class": puedeEditarEliminar ? "" : "hide",
+						"width" : "160px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							var buttons = '';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-EDITAR-MODULO')}" ]*/
+								buttons += '<button class="btn btn-warning btn-xs" onclick="editarModulo(\''+data.id+'\')"><i class="fas fa-pencil-alt"></i> Editar</button>';
+							/*[/]*/
+							buttons += '&nbsp;';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-MODULO')}" ]*/
+								buttons += '<button class="btn btn-danger btn-xs" onclick="eliminarModulo(\''+data.id+'\',\''+data.nombre+'\')"><i class="fas fa-eraser"></i> Eliminar</button>';
+							/*[/]*/
+							return buttons;
+						}
+					},
+					{ 
+						"title" : "Nombre", 
+						"width" : "150px", 
+						"data": null,
+						"render": function(data, type, row) {
+							var texto = '<i class="'+data.icono+'" style="color:'+data.color+'"></i> ' + data.nombre
+							return texto;
+						}
+					},
+					{ "title" : "Descripci&oacute;n", "width" : "200px", "data": "descripcion" }
+				],
+				'order' : [1, 'asc']
+			});
+			
+			$("#filButtonModulos").click(function() {
+				$('#modulosTable').DataTable().ajax.reload();
+			});
+			
+		});
+		
+	//]]>
+	</script>
+	<script th:src="@{/js/pages/modulo.js}" src="../static/js/pages/modulo.js"></script>
+</th:block>
+
+</body>
+</html>

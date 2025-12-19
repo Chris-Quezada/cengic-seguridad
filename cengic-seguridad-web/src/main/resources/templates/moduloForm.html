@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div id="moduloModal" th:fragment="moduloModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title">
+					<span id="moduloModalTitle"></span>
+				</h4>
+			</div>
+			<div class="modal-body" style="padding:13px">
+				<form id="moduloForm" 
+					th:object="${moduloForm}" 
+					th:action="@{/modulos/guardar}" 
+					method="post"
+					role="form"
+					class="form-horizontal">
+					<input type="hidden" th:field="*{id}"/>
+					<fieldset>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label">Nombre</label>
+							<div class="col-md-5 col-xs-5 inputContainer">
+								<input id="nombre"
+										th:field="*{nombre}"
+										type="text"
+										maxlength="50"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label">Descripci&oacute;n</label>
+							<div class="col-md-9 col-xs-5 inputContainer">
+								<input id="descripcion"
+										th:field="*{descripcion}"
+										type="text"
+										maxlength="250"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label">Icono</label>
+							<div class="col-md-5 col-xs-5 inputContainer">
+								<input id="icono"
+										th:field="*{icono}"
+										type="text"
+										maxlength="50"
+										class="form-control text-lowercase"/>
+								<p class="note">
+									<a href="https://fontawesome.com/icons" target="_blank"> Font Awesome
+									<i class="fas fa-external-link-alt"></i></a> 
+									Solo las clases: <strong>fas fa-user</strong>
+								</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label">Color</label>
+							<div class="col-md-5 col-xs-5 inputContainer">
+								<div class="input-group" id="colorPicker">
+									<input id="color"
+											th:field="*{color}"
+											type="text"
+											maxlength="50"
+											class="form-control text-uppercase"/>
+									<span class="input-group-addon" style="color: #fff">Click</span>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+					
+					<div class="form-actions">
+						<div class="row">
+							<div class="col-md-12">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-check"></i> Guardar Cambios
+								</button>
+								<span></span>
+								<button type="button" class="btn btn-default" data-dismiss="modal">
+									Cancelar
+								</button>
+							</div>
+						</div>
+					</div>
+					
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

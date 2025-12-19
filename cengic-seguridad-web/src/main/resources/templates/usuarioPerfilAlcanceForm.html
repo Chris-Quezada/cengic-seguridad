@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<form id="usuarioPerfilAlcanceForm"
+	th:object="${usuarioForm}"
+	th:action="@{/usuarios/alcance/actualizar}"
+	method="post"
+	role="form"
+	class="form-horizontal"
+	th:fragment="usuarioPerfilAlcanceForm">
+	<input type="hidden" th:field="*{id}"/>
+	<fieldset>
+		<legend>Alcance de Informaci&oacute;n</legend>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Tipo de Alcance </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="tipoAlcance" 
+						 th:field="*{tipoAlcance}"
+						class="form-control input-sm text-uppercase">
+					<option value="INTERNACIONAL">INTERNACIONAL/TODO</option>
+					<option value="GRUPO DE PAISES">GRUPO DE PA&Iacute;SES</option>
+					<option value="PAIS">PA&Iacute;S</option>
+					<option value="GRUPO DE ZONAS">GRUPO DE ZONAS</option>
+					<option value="ZONA">ZONA</option>
+					<option value="IGLESIA">IGLESIA</option>
+				</select>
+			</div>
+		</div>
+		<div id="grupoPaisDiv" class="form-group" style="display:none">
+			<label class="col-md-2 col-xs-12 control-label"> Grupo de Pa&iacute;ses </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="grupoPais" 
+						th:field="*{grupoPaisAlcance.id}"
+						class="form-control input-sm text-uppercase">
+					<option value="">- SELECCIONAR -</option>
+					<option th:each="gp : ${grupoPaisesList}" 
+							th:value="${gp.id}" 
+							th:text="${gp.nombre}">
+					</option>
+				</select>
+			</div>
+		</div>
+		<div id="paisDiv" class="form-group" style="display:none">
+			<label class="col-md-2 col-xs-12 control-label"> Pa&iacute;s </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="pais" 
+						th:field="*{paisAlcance.codigo}"
+						class="form-control input-sm text-uppercase">
+					<option value="">- SELECCIONAR -</option>
+					<option th:each="p : ${paisesList}" 
+							th:value="${p.codigo}" 
+							th:text="${p.nombre}">
+					</option>
+				</select>
+			</div>
+		</div>
+		<div id="grupoZonaDiv" class="form-group" style="display:none">
+			<label class="col-md-2 col-xs-12 control-label"> Grupo de Zonas </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="grupoZona" 
+						th:field="*{grupoZonaAlcance.id}"
+						class="form-control input-sm text-uppercase">
+					<option value="">- SELECCIONAR -</option>
+					<option th:each="gz : ${grupoZonasList}" 
+							th:value="${gz.id}" 
+							th:text="${gz.nombre}">
+					</option>
+				</select>
+			</div>
+		</div>
+		<div id="zonaDiv" class="form-group" style="display:none">
+			<label class="col-md-2 col-xs-12 control-label"> Zona </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="zona" 
+						th:field="*{zonaAlcance.id}"
+						class="form-control input-sm text-uppercase">
+					<option value="">- SELECCIONAR -</option>
+					<option th:each="z : ${zonasList}" 
+							th:value="${z.id}" 
+							th:text="${z.nombre}">
+					</option>
+				</select>
+			</div>
+		</div>
+		<div id="iglesiaDiv" class="form-group" style="display:none">
+			<label class="col-md-2 col-xs-12 control-label"> Iglesia </label>
+			<div class="col-md-5 col-xs-12 inputContainer">
+				<select id="iglesia" th:field="*{congregacionAlcance.id}" class="form-control input-sm text-uppercase">
+					<option value="">- SELECCIONAR -</option>
+					<option th:each="z : ${iglesiasList}" 
+							th:value="${z.id}" 
+							th:text="${z.nombre}">
+					</option>
+				</select>
+			</div>
+		</div>
+	</fieldset>
+	
+	<div class="alert alert-info fade in no-margin margin-top-10" 
+		th:if="${#authentication.principal.id!=0 and (usuarioForm.id==0 or not #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTUALIZAR-ALCANCE-DE-USUARIO'))}">
+		Informaci&oacute;n de Solo Lectura
+	</div>
+	
+	<div class="form-actions widget-footer" 
+		th:if="${#authentication.principal.id==0 or (usuarioForm.id!=0 and #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTUALIZAR-ALCANCE-DE-USUARIO'))}">
+		<div class="row text-center">
+			<div class="col-md-12">
+				<button type="submit" class="btn btn-primary">
+					<i class="fas fa-check"></i> Guardar Alcance
+				</button>
+			</div>
+		</div>
+	</div>
+</form>
+
+</html>

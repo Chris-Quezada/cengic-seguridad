@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div id="usuarioModal" th:fragment="usuarioModal" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title">
+					<span id="usuarioModalTitle"></span>
+				</h4>
+			</div>
+			<div class="modal-body" style="padding:13px">
+				<form id="usuarioForm" 
+					th:object="${usuarioForm}" 
+					th:action="@{/usuarios/guardar}" 
+					method="post"
+					role="form"
+					class="form-horizontal">
+					<input type="hidden" th:field="*{id}"/>
+					<fieldset>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> Nombres </label>
+							<div class="col-md-9 col-xs-12 inputContainer">
+								<input id="nombres"
+										th:field="*{nombres}"
+										type="text"
+										maxlength="100"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> Apellidos </label>
+							<div class="col-md-9 col-xs-12 inputContainer">
+								<input id="apellidos"
+										th:field="*{apellidos}"
+										type="text"
+										maxlength="100"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> Usuario </label>
+							<div class="col-md-7 col-xs-12 inputContainer">
+								<input id="usuario"
+										th:field="*{usuario}"
+										type="text"
+										maxlength="50"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> Celular </label>
+							<div class="col-md-7 col-xs-12 inputContainer">
+								<input id="celular"
+										th:field="*{celular}"
+										type="text"
+										maxlength="50"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> E-mail </label>
+							<div class="col-md-7 col-xs-12 inputContainer">
+								<input id="email"
+										th:field="*{email}"
+										type="text"
+										maxlength="50"
+										class="form-control text-uppercase"/>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-md-2 col-xs-12 control-label"> Activo </label>
+							<div class="col-md-7 col-xs-12 inputContainer">
+								<span class="onoffswitch"> 
+									<input type="checkbox" 
+										id="activo" 
+										name="activo" 
+										th:checked="${usuarioForm.activo}"
+										class="onoffswitch-checkbox"/>
+									<label class="onoffswitch-label" for="activo">
+										<span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"></span>
+										<span class="onoffswitch-switch"></span>
+									</label>
+								</span>
+							</div>
+						</div>
+						
+					</fieldset>
+					
+					<div class="form-actions">
+						<div class="row">
+							<div class="col-md-12">
+								<button type="submit" class="btn btn-primary">
+									<i class="fas fa-check"></i> Guardar Cambios
+								</button>
+								<span></span>
+								<button type="button" class="btn btn-default" data-dismiss="modal">
+									Cancelar
+								</button>
+							</div>
+						</div>
+					</div>
+					
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

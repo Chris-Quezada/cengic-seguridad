@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<div id="permisoModalAgregar" th:fragment="permisoModalAgregar" class="modal fade" tabindex="-1" role="dialog" data-backdrop="static">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+					&times;
+				</button>
+				<h4 class="modal-title">
+					Agregar Permisos
+				</h4>
+			</div>
+			<div class="modal-body no-padding">
+				<div class="widget-body-toolbar">
+					<form class="form-inline">
+						<fieldset>
+							<div class="form-group">
+								<label for="filCodigo">C&oacute;digo</label><br/>
+								<input type="text" class="form-control input-sm text-uppercase" id="filCodigo" placeholder="C&oacute;digo"/>
+							</div>
+							<div class="form-group">
+								<label for="filNombre">Nombre</label><br/>
+								<input type="text" class="form-control input-sm text-uppercase" id="filNombre" placeholder="Nombre"/>
+							</div>
+							<div class="form-group bottom">
+								<button type="button" class="btn btn-primary btn-sm" id="filButtonPermisos">
+									<i class="fas fa-search"></i> Buscar
+								</button>
+								<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+									Cerrar Ventana
+								</button>
+							</div>
+						</fieldset>
+					</form>
+				</div>
+				<table id="permisosModalAgregarTable" class="table table-stripped table-bordered table-hover width-full">
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+</html>

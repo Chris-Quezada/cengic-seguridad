@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<form id="usuarioPerfilDatosForm"
+	th:object="${usuarioForm}"
+	th:action="@{/usuarios/datos/actualizar}"
+	method="post"
+	role="form"
+	class="form-horizontal"
+	th:fragment="usuarioPerfilDatosForm">
+	<input type="hidden" th:field="*{id}"/>
+	<fieldset>
+		<legend>Datos Generales</legend>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Nombres </label>
+			<div class="col-md-9 col-xs-12 inputContainer">
+				<input id="nombres"
+						th:field="*{nombres}"
+						type="text"
+						maxlength="100"
+						class="form-control text-uppercase"/>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Apellidos </label>
+			<div class="col-md-9 col-xs-12 inputContainer">
+				<input id="apellidos"
+						th:field="*{apellidos}"
+						type="text"
+						maxlength="100"
+						class="form-control text-uppercase"/>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Usuario </label>
+			<div class="col-md-7 col-xs-12 inputContainer">
+				<input id="usuario"
+						th:field="*{usuario}"
+						type="text"
+						maxlength="50"
+						class="form-control text-uppercase"/>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Celular </label>
+			<div class="col-md-7 col-xs-12 inputContainer">
+				<input id="celular"
+						th:field="*{celular}"
+						type="text"
+						maxlength="50"
+						class="form-control text-uppercase"/>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> E-mail </label>
+			<div class="col-md-7 col-xs-12 inputContainer">
+				<input id="email"
+						th:field="*{email}"
+						type="text"
+						maxlength="50"
+						class="form-control text-uppercase"/>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-md-2 col-xs-12 control-label"> Activo </label>
+			<div class="col-md-7 col-xs-12 inputContainer">
+				<span class="onoffswitch"> 
+					<input type="checkbox" 
+						id="activo" 
+						name="activo" 
+						th:checked="${usuarioForm.activo}"
+						class="onoffswitch-checkbox"/>
+					<label class="onoffswitch-label" for="activo">
+						<span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"></span>
+						<span class="onoffswitch-switch"></span>
+					</label>
+				</span>
+			</div>
+		</div>
+	</fieldset>
+	
+	<div class="alert alert-info fade in no-margin margin-top-10" 
+		th:if="${#authentication.principal.id!=0 and (usuarioForm.id==0 or not #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTUALIZAR-ALCANCE-DE-USUARIO'))}">
+		Informaci&oacute;n de Solo Lectura
+	</div>
+	
+	<div class="form-actions widget-footer" 
+		th:if="${#authentication.principal.id==0 or (usuarioForm.id!=0 and #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTUALIZAR-ALCANCE-DE-USUARIO'))}">
+		<div class="row text-center">
+			<div class="col-md-12">
+				<button type="submit" class="btn btn-primary">
+					<i class="fas fa-check"></i> Guardar Datos
+				</button>
+			</div>
+		</div>
+	</div>
+</form>
+
+</html>

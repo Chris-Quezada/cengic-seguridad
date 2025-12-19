@@ -1,0 +1,45 @@
+/*======= GENERAL SETTINGS =======*/
+*{margin: 0;padding: 0;
+}
+html,body {
+  height: 100%;
+  font-family: 'Roboto', Helvetica, Arial, sans-serif !important;
+  letter-spacing: 0.060px;
+  width: 100%;
+  color: #343434 !important;
+}
+img{
+	width: 100%;
+}
+
+
+/*========== FONT ==========*/
+@media screen and (min-width:0\0) {
+	html,body{
+    font-family: Helvetica, Arial, sans-serif !important;
+		font-weight: 500 !important;
+	}
+  /* Tus estilos CSS para IE9, IE10, IE11  */
+}
+
+/*========== EXTRAS ==========*/
+figure a{
+  width: 100%;
+}
+a{
+  display: inline-block;
+}
+a:hover,
+a:focus,
+a:active{
+  background-color: transparent !important;
+	outline: 0;
+  text-decoration: none !important;
+}
+input{
+  &:hover, &:active, &:focus{
+    outline: 0;
+  }
+}
+
+/*========== VARIABLES ==========*/

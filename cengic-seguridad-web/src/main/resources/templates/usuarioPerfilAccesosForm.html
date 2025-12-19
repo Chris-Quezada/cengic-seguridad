@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="usuarioPerfilAccesosForm">
+	<fieldset>
+		<legend>M&oacute;dulos donde accede:</legend>
+		<div class="form-group bottom"
+			th:if="${#authentication.principal.id==0 or
+					 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-AGREGAR-MODULO-A-USUARIO')}">
+			<button type="button" class="btn btn-success btn-sm" id="agregarUsuarioModuloButton">
+				<i class="fas fa-plus"></i> Agregar M&oacute;dulo a Usuario
+			</button>
+		</div>
+		<div class="alert alert-info fade in">
+			<i class="fa-fw fa fa-info"></i>
+			Seleccione un M&oacute;dulo para ver sus detalles
+		</div>
+		<div class="table-wmargin">
+			<table id="usuarioModulosTable" class="table table-stripped table-bordered table-hover table-layout-auto width-full">
+			</table>
+		</div>
+	</fieldset>
+	
+	<br/><br/>
+	
+	<div id="usuarioPerfilPermisos" class="hide">
+		<form id="usuarioPerfilRolForm" class="form-horizontal" role="form">
+			<input id="moduloId" type="hidden"/>
+			<fieldset>
+				<legend>Rol y Permisos para <strong><span id="moduloNombre">(Ninguno)</span></strong></legend>
+				<div class="alert alert-info fade in">
+					<i class="fa-fw fa fa-info"></i> Para cambiar de Rol, seleccione otro en el cuadro despues de dar clic 
+					en el bot&oacute;n <i class="fas fa-search"></i>
+					<br/> 
+					<i class="fa-fw fa fa-info"></i> Si no selecciona un Rol, no podr&aacute; ingresar al M&oacute;dulo
+				</div>
+				<div class="form-group">
+					<input type="hidden" id="rolId"/>
+					<label class="col-md-2 control-label">Rol del M&oacute;dulo</label>
+					<div class="col-md-5 col-xs-11 inputContainer">
+						<div class="input-group">
+							<input id="rolNombre"
+									type="text"
+									readonly="readonly"
+									class="form-control text-uppercase bg-color-white"/>
+							<span class="input-group-btn"
+								th:if="${#authentication.principal.id==0 or
+					 					#strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTUALIZAR-ROL-DE-MODULO-DE-USUARIO')}">
+								<button class="btn btn-info" type="button" id="rolButtonBuscar">
+									<i class="fas fa-search"></i>
+								</button>
+								<button class="btn btn-danger hide" type="button" id="rolButtonLimpiar">
+									<i class="fas fa-times"></i>
+								</button>
+							</span>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+		</form>
+		<fieldset class="margin-top-10">
+			<div class="form-group bottom"
+				th:if="${#authentication.principal.id==0 or
+					 	 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-AGREGAR-PERMISO-DE-MODULO-A-USUARIO')}">
+				<button type="button" class="btn btn-success btn-sm" id="agregarUsuarioPermisoButton">
+					<i class="fas fa-plus"></i> Agregar Permiso a Usuario
+				</button>
+			</div>
+			<div class="table-wmargin">
+				<table id="usuarioPermisosTable" class="table table-stripped table-bordered table-hover table-layout-auto width-full table-wmargin">
+				</table>
+			</div>
+		</fieldset>
+	</div>
+</div>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<aside id="left-panel" th:fragment="navigation">
+
+	<!-- User info -->
+	<div class="login-info">
+		<span> <!-- User image size is adjusted inside CSS, it should stay as it --> 
+			<a th:href="@{/mis-datos}" href="/mis-datos" id="show-shortcut" style="width:100%">
+				<img th:src="@{/img/avatars/usuario_h.png}" src="../static/img/avatars/usuario_h.png" 
+					alt="me" 
+					class="online" 
+					style="max-height:38px;max-width:35px;"/> 
+				<span th:text="${#httpServletRequest.userPrincipal.principal.nombres}">
+				</span>
+			</a> 
+		</span>
+	</div>
+	<!-- end user info -->
+
+	<!-- NAVIGATION : This navigation is also responsive-->
+	<nav>
+		<ul th:with="view = ${#httpServletRequest.getServletPath()}">
+			<li th:classappend="${#strings.startsWith(view, '/inicio') ? 'active' : ''}">
+				<a th:href="@{/}"><i class="fa fa-lg fa-fw fas fa-desktop"></i> 
+					<span class="menu-item-parent">Inicio</span> 
+				</a>
+			</li>
+			<li th:classappend="${#strings.startsWith(view, '/modulos') ? 'active' : ''}"
+				sec:authorize="hasAnyAuthority('SYSADMIN', 'ADMIN', 'ACCESOS')">
+				<a th:href="@{/modulos}"><i class="fa fa-lg fa-fw fas fa-puzzle-piece"></i> 
+					<span class="menu-item-parent">M&oacute;dulos</span> 
+				</a>
+			</li>
+			<li th:classappend="${#strings.startsWith(view, '/roles') ? 'active' : ''}"
+				sec:authorize="hasAnyAuthority('SYSADMIN', 'ADMIN')">
+				<a th:href="@{/roles}"><i class="fa-lg fa-fw fas fa-project-diagram"></i> 
+					<span class="menu-item-parent">Roles</span> 
+				</a>
+			</li>
+			<li th:classappend="${#strings.startsWith(view, '/usuarios') ? 'active' : ''}"
+				sec:authorize="hasAnyAuthority('SYSADMIN', 'ADMIN', 'ACCESOS')">
+				<a th:href="@{/usuarios}"><i class="fa fa-lg fa-fw fas fa-users"></i> 
+					<span class="menu-item-parent">Usuarios</span> 
+				</a>
+			</li>
+			<li th:classappend="${#strings.startsWith(view, '/permisos') ? 'active' : ''}"
+				sec:authorize="hasAnyAuthority('SYSADMIN', 'ADMIN')">
+				<a th:href="@{/permisos}"><i class="fa fa-lg fa-fw fas fa-lock"></i> 
+					<span class="menu-item-parent">Permisos</span> 
+				</a>
+			</li>
+		</ul>
+	</nav>
+
+	<span class="minifyme" data-action="minifyMenu"> 
+		<i class="fa fa-arrow-circle-left hit"></i> 
+	</span>
+
+</aside>
+
+</html>

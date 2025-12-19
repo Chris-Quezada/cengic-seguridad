@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<meta charset="utf-8"/>
+	<title>Inicio</title>
+	
+</head>
+<body th:style="'background:url(' + @{/assets/imagenes/bg_1.jpg} + ');center center fixed; background-repeat: no-repeat; 
+															  -webkit-background-size: cover;
+															  -moz-background-size: cover;
+															  -o-background-size: cover;
+															  background-size: cover;'">	
+<!--       style="background-image:url(assets/imagenes/bg_1.jpg) "> -->
+
+<div layout:fragment="content">
+		
+	<header>
+      <!-- MENU --> 
+      <nav class="navbar" id="navbar">
+        <div class="container">
+          <!-- btn mobile -->
+          <div class="navbar-header">
+            <button id="nav-toggle" type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#menu_mobil" aria-expanded="false">
+            <i class="icon">
+              <span class="line"></span>
+              <span class="line"></span>
+              <span class="line"></span>
+            </i>
+            </button>
+            <a id="logo_menu" class="navbar-brand pd-0" href="index.html" style="margin-top: 49px">
+            
+              
+              <h1><span></span><span></span></h1>
+            
+              
+            </a>
+            
+          </div>
+   		  <div class="collapse navbar-collapse" id="menu_mobil">
+            <ul class="nav navbar-nav navbar-right">
+              <li id="user_nav">
+                <a href="index.html" class="pd-0">
+                  <h4>Bienvenido<br/><span th:text="${usuario.nombres + ' ' + usuario.apellidos}" th:remove="tag"/></h4>
+                  <img src="assets/icon/icon_1_2.png"/>
+                </a>
+              </li>
+            </ul>
+          </div>
+        
+        </div>
+      </nav>
+    </header>
+<!-- 		<section id="widget-grid" class=""> -->
+		
+   <!-- CATEGORÍAS -->
+    <section>
+      <div class="container">
+        <div class="row mg-0 col-eq box_form_g">
+          <div class="box_user_initial">
+            
+          </div>
+        </div>
+      </div>
+    </section>
+	
+</div>	
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script th:src="@{/js/pages/inicio.js}" src="../static/js/pages/inicio.js"></script>
+</th:block>
+
+</body>
+</html>

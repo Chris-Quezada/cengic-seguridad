@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<title>Mis Datos</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+	<div id="ribbon">
+		<span class="ribbon-button-alignment"> 
+			<span id="refresh" class="btn btn-ribbon">
+				<i class="fa fa-sync"></i>
+			</span> 
+		</span>
+		<ol class="breadcrumb">
+			<li>Inicio</li><li>Mis Datos</li>
+		</ol>
+	</div>
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title txt-color-blueDark">
+					<i class="fa-fw fa fa-user"></i>
+					Mis Datos <span>&gt; Muestra mi informaci&oacute;n </span>
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+					<li class="sparks-info">
+						<h5> M&Oacute;DULOS 
+							<span class="txt-color-blue"><i class="fas fa-puzzle-piece"></i> 
+								<span th:text="${resumen.modulos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> ROLES 
+							<span class="txt-color-purple"><i class="fas fa-project-diagram"></i> 
+								<span th:text="${resumen.roles}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> USUARIOS 
+							<span class="txt-color-greenDark"><i class="fas fa-users"></i> 
+								<span th:text="${resumen.usuarios}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> PERMISOS 
+							<span class="txt-color-redLight"><i class="fas fa-lock"></i> 
+								<span th:text="${resumen.permisos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-sm-12">
+					
+					<form id="datosGeneralesForm" class="form-horizontal">
+						<div class="jarviswidget" 
+								data-widget-editbutton="false" 
+								data-widget-colorbutton="false" 
+								data-widget-deletebutton="false"
+								data-widget-fullscreenbutton="false"
+								data-widget-togglebutton="true">
+							<header>
+								<span class="widget-icon"> <i class="fa fa-user"></i> </span>
+								<h2> Datos Generales </h2>
+							</header>
+							<div>
+								<div class="jarviswidget-editbox"></div>
+								<div class="widget-body">
+									<fieldset>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Nombres</label>
+											<div class="col-md-8">
+												<span id="nombres"
+														th:text="${#httpServletRequest.userPrincipal.principal.nombres}"
+														class="form-control input-sm">
+												</span>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Apellidos</label>
+											<div class="col-md-8">
+												<span id="apellidos"
+														th:text="${#httpServletRequest.userPrincipal.principal.apellidos}"
+														class="form-control input-sm">
+												</span>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Usuario</label>
+											<div class="col-md-5">
+												<span id="usuario"
+														th:text="${#httpServletRequest.userPrincipal.principal.usuario}"
+														class="form-control input-sm">
+												</span>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Celular</label>
+											<div class="col-md-5">
+												<span id="celular"
+														th:text="${#httpServletRequest.userPrincipal.principal.celular}"
+														class="form-control input-sm">
+												</span>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Email</label>
+											<div class="col-md-8">
+												<span id="email"
+														th:text="${#httpServletRequest.userPrincipal.principal.email}"
+														class="form-control input-sm">
+												</span>
+											</div>
+										</div>
+										<span th:text="${#authentication.authorities}"></span>
+									</fieldset>
+								</div>
+							</div>
+						</div>
+					</form>
+					
+					<form id="cambiarContrasenaForm"
+							th:action="@{/mis-datos/actualizar/contrasena}"
+							method="post" 
+							class="form-horizontal">
+						<div id="cambiarContrasenaPanel"
+								class="jarviswidget" 
+								data-widget-editbutton="false" 
+								data-widget-colorbutton="false" 
+								data-widget-deletebutton="false"
+								data-widget-fullscreenbutton="false"
+								data-widget-togglebutton="false">
+							<header>
+								<span class="widget-icon"> <i class="fa fa-key"></i> </span>
+								<h2> Cambiar Contrase&ntilde;a </h2>
+							</header>
+							<div>
+								<div class="jarviswidget-editbox">
+								</div>
+								<div class="widget-body">
+									<fieldset>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Contrase&ntilde;a Actual</label>
+											<div class="col-md-5 inputContainer">
+												<input id="contrasenaActual"
+														type="password"
+														name="contrasenaActual"
+														maxlength="50"
+														autocomplete="off"
+														class="form-control"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Nueva Contrase&ntilde;a</label>
+											<div class="col-md-5 inputContainer">
+												<input id="contrasenaNueva"
+														type="password"
+														name="contrasenaNueva"
+														maxlength="50"
+														autocomplete="off"
+														class="form-control"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label class="col-md-2 control-label">Confirmar Nueva Contrase&ntilde;a</label>
+											<div class="col-md-5 inputContainer">
+												<input id="confirmarContrasenaNueva"
+														type="password"
+														name="confirmarContrasenaNueva"
+														maxlength="50"
+														autocomplete="off"
+														class="form-control"/>
+											</div>
+										</div>
+									</fieldset>
+									<div class="form-actions">
+										<div class="row text-center">
+											<div class="col-md-12">
+												<button type="submit" class="btn btn-primary">
+													<i class="fas fa-check"></i> Cambiar Contrase&ntilde;a
+												</button>
+												<span></span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+					
+				</article>
+			</div>
+		</section>
+	</div>
+</div>	
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script th:src="@{/js/pages/misDatos.js}" src="../static/js/pages/misDatos.js"></script>
+</th:block>
+
+</body>
+</html>

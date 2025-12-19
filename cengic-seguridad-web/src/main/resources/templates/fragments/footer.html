@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="page-footer" th:fragment="footer">
+	<div class="row">
+		<div class="col-xs-12 col-sm-6">
+			<span class="txt-color-white">
+				<span th:text="${moduloNombre}" th:remove="tag"></span> 
+				<span th:text="${moduloVersion}" th:remove="tag"></span>
+				<span class="hidden-xs"> 
+					- M&oacute;dulo Web
+				</span> 
+				&copy; <span th:text="${moduloAnio}" th:remove="tag"></span>
+			</span>
+		</div>
+		
+		<div class="col-xs-6 col-sm-6 text-right hidden-xs" th:if="${#httpServletRequest.userPrincipal.principal.ultimoAcceso != null}">
+			<div class="txt-color-white inline-block">
+				<i class="txt-color-blueLight hidden-mobile">&Uacute;ltimo acceso: <i class="fa fa-clock-o"></i> 
+					<strong>
+					<span th:text="${#dates.format(#httpServletRequest.userPrincipal.principal.ultimoAcceso, 'dd/MM/yyyy HH:mm')}" 
+						th:remove="tag"></span>
+					</strong> 
+				</i>
+			</div>
+		</div>
+				
+	</div>
+</div>
+
+</html>

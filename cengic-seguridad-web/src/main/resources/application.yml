@@ -1,0 +1,72 @@
+---
+spring:
+  profiles: dev
+
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    #url: jdbc:sqlserver://host.docker.internal:1433;databaseName=SEG;encrypt=true;trustServerCertificate=true   
+    #url: jdbc:sqlserver://localhost:1433;databaseName=SEG
+    #username: sa
+    url: jdbc:sqlserver://cengic.database.windows.net:1433;database=seg;encrypt=true;trustServerCertificate=true
+    username: segadmin@cengic
+    password: Passw0rd!2025
+    hikari:
+      idle-timeout: 10000
+
+  transaction:
+    rollback-on-commit-failure: true
+
+  application:
+    name: cengic-seguridad-web
+
+  thymeleaf:
+    cache: false
+    mode: HTML5
+   
+  #spring:
+  #mail:
+    #host: smtp.gmail.com
+    #port: 587
+    #username: notificaciones@pe.mmmoficial.org
+    #password: aokggmgtdjuubxqn
+    #properties:
+      #mail.smtp.auth: true
+      #mail.smtp.starttls.enable: true
+
+
+server:
+  #port: 8080
+  port: 8086
+  servlet:
+    session:
+      cookie:
+        name: WEBSESSION     # Evita conflictos con AUTHSESSION
+  context-path: /seguridad
+
+# URL del servidor AUTH (para tokens y login)
+auth-server: http://localhost:8085
+#auth-server: http://auth:8080
+
+# URL base del módulo WEB
+modulo:
+  #url: http://web:8080/seguridad/
+  url: http://localhost:8086/seguridad/
+
+mybatis:
+   mapper-locations: classpath*:org/cengic/seguridad/core/repository/*.xml
+   type-aliases-package: org.cengic.seguridad.core.beans
+
+security:
+  basic:
+    enabled: false
+
+  oauth2:
+    client:
+      client-id: mmmperuclientid
+      client-secret: mmmperuclientsecret
+      access-token-uri: ${auth-server}/oauth/token
+      user-authorization-uri: ${auth-server}/oauth/authorize
+
+    resource:
+      user-info-uri: ${auth-server}/me

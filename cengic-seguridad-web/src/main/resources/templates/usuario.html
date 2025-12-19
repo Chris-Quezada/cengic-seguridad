@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<title>Usuarios</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+	<div id="ribbon">
+		<span class="ribbon-button-alignment"> 
+			<span id="refresh" class="btn btn-ribbon">
+				<i class="fas fa-sync-alt"></i>
+			</span> 
+		</span>
+		<ol class="breadcrumb">
+			<li>Inicio</li>
+			<li>Usuarios</li>
+		</ol>
+	</div>
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title txt-color-blueDark">
+					<i class="fa-fw fa fas fa-users"></i>
+					Usuarios <span>&gt; Listado total </span>
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+					<li class="sparks-info">
+						<h5> M&Oacute;DULOS 
+							<span class="txt-color-blue"><i class="fas fa-puzzle-piece"></i> 
+								<span th:text="${resumen.modulos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> ROLES 
+							<span class="txt-color-purple"><i class="fas fa-project-diagram"></i> 
+								<span th:text="${resumen.roles}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> USUARIOS 
+							<span class="txt-color-greenDark"><i class="fas fa-users"></i> 
+								<span th:text="${resumen.usuarios}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> PERMISOS 
+							<span class="txt-color-redLight"><i class="fas fa-lock"></i> 
+								<span th:text="${resumen.permisos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-sm-12">
+					<div id="wid-id-0" 
+						class="jarviswidget" 
+						data-widget-editbutton="false" 
+						data-widget-colorbutton="false" 
+						data-widget-deletebutton="false"
+						data-widget-fullscreenbutton="false"
+						data-widget-togglebutton="false">
+						<header>
+							<span class="widget-icon"> <i class="fa fa-filter"></i> </span>
+							<h2> Filtrar </h2>
+							<div class="widget-toolbar" 
+								role="menu" 
+								th:if="${#authentication.principal.id==0 or
+										 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-AGREGAR-USUARIO')}">
+								<button id="agregarUsuario" class="btn btn-success" >
+									<i class="fas fa-plus"></i> Agregar Usuario
+								</button>
+							</div>
+						</header>
+						<div>
+							<div class="jarviswidget-editbox">
+							</div>
+							<div class="widget-body no-padding">
+								<div class="widget-body-toolbar"
+									th:if="${#authentication.principal.id==0 or
+										 	 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-BUSCAR-USUARIOS')}">
+									<form class="form-inline">
+										<fieldset>
+											<div class="form-group">
+												<label for="filNombres">Nombres</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filNombres" placeholder="Nombres"/>
+											</div>
+											<div class="form-group">
+												<label for="filApellidos">Apellidos</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filApellidos" placeholder="Apellidos"/>
+											</div>
+											<div class="form-group">
+												<label for="filUsuario">Usuario</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filUsuario" placeholder="Usuario"/>
+											</div>
+											<div class="form-group">
+												<label for="filEmail">E-mail</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filEmail" placeholder="E-mail"/>
+											</div>
+											<div class="form-group bottom">
+												<button type="button" class="btn btn-primary btn-sm" id="filButtonUsuarios">
+													<i class="fas fa-search"></i> Buscar
+												</button>
+											</div>
+										</fieldset>
+									</form>
+								</div>
+								<table th:replace="usuarioTable :: usuarioTable"></table>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+	</div>
+	<div th:replace="usuarioForm :: usuarioModal"></div>
+	<div th:replace="usuarioResetearContrasenaForm :: usuarioResetearContrasenaModal"></div>
+</div>	
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script type="text/javascript" th:inline="javascript">
+	//<![CDATA[
+		$(document).ready(function() {
+			 var puedeVerPerfil = /*[[${#authentication.principal.id==0 or
+		        #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-PERFIL-USUARIO')}]]*/ false;
+		
+		    var puedeEliminarUsuario = /*[[${#authentication.principal.id==0 or
+		        #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-USUARIO')}]]*/ false;
+		
+		    var puedeResetearPassword = /*[[${#authentication.principal.id==0 or
+		        #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-RESETEAR-CONTRASENA-DE-USUARIO')}]]*/ false;
+		
+		    var mostrarColumnaOpciones = puedeVerPerfil || puedeEliminarUsuario || puedeResetearPassword;
+
+			
+			$('#usuariosTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'serverSide' : true,
+				"processing": true,
+				"pageLength": 20,
+				'ajax' : {
+					url : contextPath + 'usuarios/list/ajax',
+					type : 'post',
+				    data : function(d) {
+				    	d.filNombres = $("#filNombres").val();
+				    	d.filApellidos = $("#filApellidos").val();
+				    	d.filUsuario = $("#filUsuario").val();
+				    	d.filEmail = $("#filEmail").val();
+				    }
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						 "class": mostrarColumnaOpciones ? "" : "hide",
+						"width" : "200px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							var url = contextPath + 'usuarios/' + $.trim(data.usuario).toLowerCase();
+							
+							var buttons = '';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-PERFIL-USUARIO')}" ]*/
+								buttons += '<a class="btn btn-warning btn-xs" href="'+url+'"><i class="fas fa-pencil-alt"></i> Perfil</a>';
+							/*[/]*/
+							buttons += '&nbsp;';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-USUARIO')}" ]*/
+								buttons += '<button class="btn btn-danger btn-xs" onclick="eliminarUsuario(\''+data.id+'\',\''+data.usuario+'\')"><i class="fas fa-eraser"></i> Eliminar</button>';
+							/*[/]*/
+							buttons += '&nbsp;';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-RESETEAR-CONTRASENA-DE-USUARIO')}" ]*/
+								buttons += '<button class="btn btn-info btn-xs" rel="tooltip" data-placement="right" data-placement="top" data-original-title="Resetear Contrase&ntilde;a" onclick="resetearContrasena(\''+data.id+'\')"><i class="fas fa-key"></i></button>';
+							/*[/]*/
+							if (data.id == 0) {
+								buttons = '';
+							}
+							return buttons;
+						}
+					},
+					{ "title" : "Nombres", "width" : "200px", "data": "nombres" },
+					{ "title" : "Apellidos", "width" : "200px", "data": "apellidos" },
+					{ "title" : "Usuario", "width" : "150px", "data": "usuario" },
+					{ "title" : "E-mail", "width" : "250px", "data": "email" },
+					{ 
+						"title" : "Activo", 
+						"width" : "100px", 
+						"data": null,
+						"render": function(data, type, row) {
+							var hasChangeEnabled = /*[[${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ACTIVAR-O-DESACTIVAR-USUARIO')}]]*/'';
+							var checked = data.activo ? 'checked="checked"' : '';
+							var onoff = '';
+							
+							if (hasChangeEnabled) {
+								onoff = '<span class="onoffswitch">' + 
+												'<input onclick="actualizarActivoUsuario(\''+data.id+'\',this)" type="checkbox" name="start_interval" class="onoffswitch-checkbox" id="'+data.id+'" '+checked+'>' +
+												'<label class="onoffswitch-label" for="'+data.id+'">'+
+													'<span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"></span>' +
+													'<span class="onoffswitch-switch"></span>' +
+												'</label>' +
+											'</span>'
+							} else {
+								onoff = '<span class="onoffswitch">' + 
+											'<input type="checkbox" name="start_interval" class="onoffswitch-checkbox" '+checked+'>' +
+											'<label class="onoffswitch-label">'+
+												'<span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"></span>' +
+												'<span class="onoffswitch-switch"></span>' +
+											'</label>' +
+										'</span>'
+							}
+							
+							if (data.id == 0) {
+								onoff = '<span class="onoffswitch">' + 
+											'<input type="checkbox" name="start_interval" class="onoffswitch-checkbox" '+checked+'>' +
+											'<label class="onoffswitch-label">'+
+												'<span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"></span>' +
+												'<span class="onoffswitch-switch"></span>' +
+											'</label>' +
+										'</span>'
+							}
+											
+							return onoff;
+						}
+					},
+				],
+				'order' : [1, 'asc']
+			});
+			
+			$("#filButtonUsuarios").click(function() {
+				$('#usuariosTable').DataTable().ajax.reload();
+			});
+			
+		});
+	//]]>
+	</script>
+	<script th:src="@{/js/pages/usuario.js}" src="../static/js/pages/usuario.js"></script>
+</th:block>
+
+</body>
+</html>

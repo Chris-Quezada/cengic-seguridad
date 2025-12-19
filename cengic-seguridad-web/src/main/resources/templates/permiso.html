@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorator="layout/main">
+
+<head>
+	<title>Permisos</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+	<div id="ribbon">
+		<span class="ribbon-button-alignment"> 
+			<span id="refresh" class="btn btn-ribbon">
+				<i class="fas fa-sync-alt"></i>
+			</span> 
+		</span>
+		<ol class="breadcrumb">
+			<li>Inicio</li>
+			<li>Permisos</li>
+		</ol>
+	</div>
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title txt-color-blueDark">
+					<i class="fa-fw fa fas fa-lock"></i>
+					Permisos <span>&gt; Listado total </span>
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+					<li class="sparks-info">
+						<h5> M&Oacute;DULOS 
+							<span class="txt-color-blue"><i class="fas fa-puzzle-piece"></i> 
+								<span th:text="${resumen.modulos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> ROLES 
+							<span class="txt-color-purple"><i class="fas fa-project-diagram"></i> 
+								<span th:text="${resumen.roles}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> USUARIOS 
+							<span class="txt-color-greenDark"><i class="fas fa-users"></i> 
+								<span th:text="${resumen.usuarios}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+					<li class="sparks-info">
+						<h5> PERMISOS 
+							<span class="txt-color-redLight"><i class="fas fa-lock"></i> 
+								<span th:text="${resumen.permisos}" th:remove="tag"></span> 
+							</span>
+						</h5>
+					</li>
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-sm-12">
+					<div id="wid-id-0" 
+						class="jarviswidget" 
+						data-widget-editbutton="false" 
+						data-widget-colorbutton="false" 
+						data-widget-deletebutton="false"
+						data-widget-fullscreenbutton="false"
+						data-widget-togglebutton="false">
+						<header>
+							<span class="widget-icon"> <i class="fa fa-filter"></i> </span>
+							<h2> Filtrar </h2>
+							<div class="widget-toolbar" role="menu">
+								<button id="agregarPermiso" 
+										class="btn btn-success"
+										th:if="${#authentication.principal.id==0 or
+										 	 	 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-AGREGAR-PERMISO')}">
+									<i class="fas fa-plus"></i> Agregar Permiso
+								</button>
+							</div>
+						</header>
+						<div>
+							<div class="jarviswidget-editbox">
+							</div>
+							<div class="widget-body no-padding">
+								<div class="widget-body-toolbar"
+									th:if="${#authentication.principal.id==0 or
+										 	 	 #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-BUSCAR-PERMISOS')}">
+									<form id="permisoFormFiltrar" class="form-inline">
+										<input type="hidden" id="filModulo" value=""/>
+										<fieldset>
+											<div class="form-group">
+												<label for="filCodigo">C&oacute;digo</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filCodigo" placeholder="C&oacute;digo"/>
+											</div>
+											<div class="form-group">
+												<label for="filNombre">Nombre</label><br/>
+												<input type="text" class="form-control input-sm text-uppercase" id="filNombre" placeholder="Nombre"/>
+											</div>
+											<div class="form-group">
+												<label for="filModulo">M&oacute;dulo</label><br/>
+												<div class="input-group">
+													<input type="text" class="form-control input-sm text-uppercase bg-color-white margin-top-1" id="filModuloNombre" placeholder="TODOS" disabled="disabled"/>
+													<span class="input-group-btn">
+														<button class="btn btn-info btn-sm" type="button" id="filButtonModuloBuscar">
+															<i class="fas fa-search"></i>
+														</button>
+														<button class="btn btn-danger btn-sm hide" type="button" id="filButtonModuloLimpiar">
+															<i class="fas fa-times"></i>
+														</button>
+													</span>
+												</div>
+											</div>
+											<div class="form-group bottom">
+												<button type="button" class="btn btn-primary btn-sm" id="filButtonPermisos">
+													<i class="fas fa-search"></i> Buscar
+												</button>
+											</div>
+										</fieldset>
+									</form>
+								</div>
+								<table th:replace="permisoTable :: permisoTable"></table>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+	</div>
+	<div th:replace="permisoForm :: permisoModal"></div>
+	<div th:replace="moduloModal :: moduloModal"></div>
+</div>	
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+	<script type="text/javascript" th:inline="javascript">
+	//<![CDATA[
+	
+			  var puedeEditarPermiso = /*[[${#authentication.principal.id==0 or
+		        #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-EDITAR-PERMISO')}]]*/ false;
+		
+		    var puedeEliminarPermiso = /*[[${#authentication.principal.id==0 or
+		        #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-PERMISO')}]]*/ false;
+		
+		    var mostrarOpcionesPermiso = puedeEditarPermiso || puedeEliminarPermiso;
+		$(document).ready(function() {
+			
+			$('#permisosTable').DataTable({
+				"sDom": "<'dt-toolbar no-padding'>"+
+						"t"+
+						"r"+
+						"<'dt-toolbar-footer'<'col-sm-6 col-xs-12 hidden-xs'i><'col-xs-12 col-sm-6'p>>",
+				"oLanguage": {
+				    "sSearch": '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>',
+				    "sEmptyTable": "No hay datos que mostrar.",
+				    "sProcessing": "Procesando...",
+				    "sLengthMenu": "Mostrar _MENU_ registros",
+				    "sZeroRecords": "No se encontraron resultados",
+				    "sInfo": "Mostrando del _START_ al _END_ de _TOTAL_ registros",
+				    "sInfoEmpty":      "Mostrando del 0 al 0 de 0 registros",
+				    "sLoadingRecords": "Cargando...",
+				    "oPaginate": {
+				        "sFirst":    "Primero",
+				        "sLast":     "�ltimo",
+				        "sNext":     "Siguiente",
+				        "sPrevious": "Anterior"
+				    }
+				},
+				'scrollX' : true,
+				'serverSide' : true,
+				"processing": true,
+				"pageLength": 20,
+				'ajax' : {
+					url : contextPath + 'permisos/list/ajax',
+					type : 'post',
+				    data : function(d) {
+				    	d.filCodigo = $("#filCodigo").val();
+				    	d.filNombre = $("#filNombre").val();
+				    	d.filModulo = $("#filModulo").val();
+				    }
+				},
+				"columns": [
+					{
+						"title" : "Opciones", 
+						"class": mostrarOpcionesPermiso ? "" : "hide",
+						"width" : "160px",
+						"orderable" : false,
+						"data" : null,
+						"render" : function (data, type, row) {
+							var buttons = '';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-EDITAR-PERMISO')}" ]*/
+								buttons += '<button class="btn btn-warning btn-xs" onclick="editarPermiso(\''+data.id+'\')"><i class="fas fa-pencil-alt"></i> Editar</button>';
+							/*[/]*/
+							buttons += '&nbsp;';
+							/*[# th:if="${#authentication.principal.id==0 or #strings.contains(#authentication.principal.permisosString, 'SEGURIDAD-ELIMINAR-PERMISO')}" ]*/
+								buttons += '<button class="btn btn-danger btn-xs" onclick="eliminarPermiso(\''+data.id+'\',\''+data.codigo+'\')"><i class="fas fa-eraser"></i> Eliminar</button>';
+							/*[/]*/
+							return buttons;
+						}
+					},
+					{ "title" : "Modulo", "width" : "150px", "data": "modulo.nombre" },
+					{ "title" : "C&oacute;digo", "width" : "300px", "data": "codigo" },
+					{ "title" : "Nombre", "width" : "150px", "data": "nombre" },
+					{ "title" : "Descripci&oacute;n", "width" : "200px", "data": "descripcion" }
+				],
+				'order' : [2, 'asc']
+			});
+			
+			$("#filButtonPermisos").click(function() {
+				$('#permisosTable').DataTable().ajax.reload();
+			});
+			
+		});
+	//]]>
+	</script>
+	<script th:src="@{/js/pages/permiso.js}" src="../static/js/pages/permiso.js"></script>
+	<script th:src="@{/js/pages/moduloModal.js}" src="../static/js/pages/moduloModal.js"></script>
+</th:block>
+
+</body>
+</html>

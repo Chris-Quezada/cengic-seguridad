@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.cengic.seguridad.core.repository.RolRepository">
+<!-- YA ESTA  == -->
+	<insert id="insertar" statementType="CALLABLE" parameterType="Rol">
+		{CALL InsertarRol(
+			#{nombre},
+			#{descripcion},
+			#{modulo.id},
+			#{usuarioCreacion.id},
+			#{id, mode=INOUT, jdbcType=INTEGER}
+		)}
+	</insert>
+<!-- 	YA ESTA === -->
+	<update id="actualizar" statementType="CALLABLE" parameterType="Rol">
+		{CALL ActualizarRol(
+			#{nombre},
+			#{descripcion},
+			#{modulo.id},
+			#{usuarioModificacion.id},
+			#{id}
+		)}
+	</update>
+<!-- 	YA ESTA === -->
+	<delete id="eliminar" statementType="CALLABLE" parameterType="Rol">
+		{CALL EliminarRol(
+			#{usuarioEliminacion.id},
+			#{id}
+		)}
+	</delete>
+<!-- YA ESTA == -->
+	<select id="getRolById" statementType="CALLABLE" resultMap="rolResultMap">
+		{CALL GetRolById(
+			#{id}
+		)}
+	</select>
+<!-- 	YA ESTA === -->
+	<select id="getRolByModuloUsuario" statementType="CALLABLE" resultMap="rolResultMap">
+		{CALL GetRolByModuloUsuario(
+			#{modulo},
+			#{usuario}
+		)}
+	</select>
+<!-- YA ESTA ======= -->
+	<select id="getRoles" statementType="CALLABLE" resultMap="rolResultMap">
+		{CALL GetRolesBuscar(
+			<!-- filtros -->
+			#{rol.nombre},
+			#{rol.descripcion},
+			#{rol.modulo.id},
+			<!-- paginacion -->
+			#{paginacion.colOrderBy},
+			#{paginacion.colOrderByDir},
+			#{paginacion.pagDesde},
+			#{paginacion.cantidadPag},
+			<!-- rows -->
+			#{rol.rows, jdbcType=INTEGER, mode=INOUT}
+		)}
+	</select>
+	
+	<resultMap type="Rol" id="rolResultMap">
+		<id column="RolId" property="id" />
+		<result column="Nombre" property="nombre" />
+		<result column="Descripcion" property="descripcion" />
+		<result column="ModuloId" property="modulo.id" />
+		<result column="ModuloNombre" property="modulo.nombre" />
+	</resultMap>
+
+</mapper>
