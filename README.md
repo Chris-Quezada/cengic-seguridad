@@ -3,9 +3,9 @@
 WEB LOGIN con seguridad para la integracion en los sistemas basado en Spring Boot y microservicios.
 
 ## Componentes
-- seguridad-auth (modulo de autenticación)
-- seguridad-web (frontend)
-- seguridad-ws 
+- cengic-seguridad-auth (modulo de autenticación)
+- cengic-seguridad-web (frontend)
+- cengic-seguridad-ws 
 - Azure SQL Database
 - Docker + ACR + ACI
 
